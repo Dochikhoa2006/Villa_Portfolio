@@ -634,11 +634,13 @@ dialog .primary{margin-top:14px}
 }
 /* The film occupies the viewport. Only individual cards have a surface. */
 @media screen {
- :root{--paper:transparent;--warm:#ffe1b6;--over-text:0 1px 2px #050912f5,0 1px 5px #000b,0 2px 15px #020611cc}
+ :root{--paper:transparent;--warm:#fff1c9;
+  --over-text:0 1px 2px #02040a,0 0 4px #030712,0 2px 10px #01050cef,0 3px 22px #000b;
+  --small-text:0 0 1px #010611,0 1px 2px #010611,0 0 5px #000,0 1px 10px #020610,0 2px 20px #000b}
  html{scroll-padding-top:var(--bar);background:#070b14}
  body,main,main>section,main>footer,header,#skills{background:transparent;border:none}
- header{color:#fff;text-shadow:var(--over-text);backdrop-filter:none}
- .brand svg{color:#e6eeff;filter:drop-shadow(0 1px 5px #081127b3)}
+ header{color:#fff;text-shadow:var(--small-text);backdrop-filter:none}
+ .brand svg{color:#fff;filter:drop-shadow(0 1px 2px #000c) drop-shadow(0 1px 6px #030613bd)}
  nav a.on,nav a:hover,nav a:focus-visible,footer a:hover{color:var(--warm)}
  nav a.on:after{background:currentColor;box-shadow:0 1px 4px #080a11a6}
  #stage{inset:0;width:100%;height:100%;display:block;background:#070b14;z-index:0}
@@ -656,18 +658,23 @@ dialog .primary{margin-top:14px}
  .heading,#about h1,#about .intro,.kicker,footer .wrap,.project-pager output{color:#fff;text-shadow:var(--over-text)}
  #about h1 i,.kicker,#skills .kicker{color:var(--warm)}
  .kicker:before,.kicker:after{background:currentColor;box-shadow:0 1px 5px #080b1299}
- #about .intro{font-weight:400;text-shadow:0 1px 2px #000,0 0 4px #030610,0 0 9px #02040a,0 1px 18px #000b}
- #about .intro b,.summary,.summary b,footer .meta,footer a{color:#fff}
+ #about .intro{font-weight:400;text-shadow:var(--small-text);letter-spacing:0;line-height:1.62}
+ #about .intro b{color:var(--warm)}
+ #about h1 i{color:#fff3d6;text-shadow:0 1px 3px #000,0 0 8px #010511ed,0 4px 24px #000b}
+ footer .wrap,.summary,.kicker,#skills .kicker,.project-pager output,#stage .strip{ text-shadow:var(--small-text) }
+ footer .meta,footer a{font-weight:700}
+ .heading h2{color:#fff;letter-spacing:-.047em}
+ .summary,.summary b,footer .meta,footer a{color:#fff}
  .summary span+span:before{color:var(--warm)}
  #about #art{filter:drop-shadow(0 7px 13px #02071780)}
  .position,.project,.contact .link,.project-pager button{
   --ink:#fff;--slate:#e1e7f1;
-  color:#fcfdff;background:rgba(10,20,35,.82);
+  color:#fcfdff;background:rgba(8,17,30,.87);
   border-color:#d6e6ff4d;box-shadow:0 9px 26px #02061633;
   -webkit-backdrop-filter:blur(17px);backdrop-filter:blur(17px)
  }
  .contact .link,.project-pager button{background:#0b182ac9;box-shadow:0 4px 16px #02061733}
- .position .dateinfo,.dateinfo svg,.link .out{color:#d7e5ff}
+ .position .dateinfo,.dateinfo svg,.link .out{color:#f1f6ff}
  .position .role-name{border-color:#d6e6ff66}
  .position .btn,.project .btn{background:#d5e6ff20;color:#e7efff;border:1px solid #dce8ff3b}
  .position:is(:hover,:focus-within),.project:is(:hover,:focus-visible),.contact .link:is(:hover,:focus-visible),.project-pager button:enabled:hover{border-color:#ffe0b7;box-shadow:0 8px 30px #01081d57}
@@ -689,19 +696,27 @@ dialog .primary{margin-top:14px}
  *{scroll-behavior:auto!important;transition:none!important}
 }
 @media screen{
- .summary,.kicker{ text-shadow:0 0 2px #000,0 1px 5px #000,0 2px 14px #000c }
- .position .roletext p,.project .desc{color:#edf1f9}
+ .summary{font-weight:500;letter-spacing:.005em}
+ .position .roletext p,.project .desc{color:#f8faff}
  #skills h2{ text-shadow:var(--over-text) }
- #about .intro{-webkit-text-stroke:.13px currentColor}
+ #about .intro,.summary{-webkit-text-stroke:.34px currentColor}
+ #about .intro b,.summary b{-webkit-text-stroke:0}
+ .roletext,.project .prose,.skillCanvas .region{ text-shadow:0 1px 3px #020818d9 }
+ .btn{text-shadow:none}
+ #skills .region{color:#f6f9ff}
+ @media (prefers-contrast:more){
+   #about .intro,.summary{font-weight:700}
+   #about h1 i,#about .intro b,.kicker,nav a.on{color:#fff}
+ }
 }
-</style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Khoa Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
+</style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><video id="film" muted playsinline preload="auto" poster="media/first.jpg" aria-hidden="true" disablepictureinpicture></video>
 <div class="strip"><a id="explore" href="#about"></a><span class="meter"><i></i></span><a id="watch" href="film.html" target="_blank" rel="noopener"></a></div></div>
 <main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
 <footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
 <noscript>Enable JavaScript to view this interactive portfolio.</noscript>
-<script src="movie.js"></script><script src="content.js?v=kelvin-2"></script>
+<script src="movie.js"></script><script src="content.js?v=kelvin-do-4"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const icon=(d,fill='none',stroke='currentColor')=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="${fill}" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${d}</svg>`

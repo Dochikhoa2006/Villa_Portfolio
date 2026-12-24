@@ -1,10 +1,10 @@
 window.PORTFOLIO = {
   "general": {
     "pageTitle": "I'm Kelvin.",
-    "brand": "Khoa Do",
+    "brand": "Kelvin Do",
     "brandImage": "",
     "badge": "",
-    "footer": "Khoa Do",
+    "footer": "Kelvin Do",
     "back": "Back to top ↑",
     "scroll": "Scroll to explore",
     "film": "4K film",
@@ -47,7 +47,7 @@ window.PORTFOLIO = {
   "work": {
     "nav": "Work",
     "kicker": "02   Career",
-    "heading": "Work experience",
+    "heading": "Work Experience",
     "singular": "internship",
     "plural": "internships",
     "items": [
@@ -100,7 +100,7 @@ window.PORTFOLIO = {
   "lead": {
     "nav": "Leadership",
     "kicker": "03   Community",
-    "heading": "Leadership experience",
+    "heading": "Leadership Experience",
     "singular": "leadership role",
     "plural": "leadership roles",
     "items": [
