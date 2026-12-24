@@ -7,7 +7,7 @@ window.PORTFOLIO = {
     "footer": "Kelvin Do",
     "back": "Back to top ↑",
     "scroll": "Scroll to explore",
-    "film": "4K film",
+    "film": "Portfolio Tour",
     "missing": "This link hasn’t been added yet.",
     "sampleNote": ""
   },

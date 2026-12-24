@@ -709,14 +709,76 @@ dialog .primary{margin-top:14px}
    #about h1 i,#about .intro b,.kicker,nav a.on{color:#fff}
  }
 }
+/* Entrance controls above the waterline */
+@media screen {
+ #stage .strip{
+  height:auto;bottom:calc(clamp(24px,4.6svh,54px) + env(safe-area-inset-bottom,0px));
+  padding-inline:max(5.5vw,env(safe-area-inset-left,0px)) max(5.5vw,env(safe-area-inset-right,0px));
+  gap:clamp(16px,2.2vw,38px);text-shadow:none
+ }
+ #stage .strip .meter{margin:0;background:linear-gradient(90deg,#ffe0a790,#fff2de3d 55%,#fff1d77d)}
+ #stage .strip a{
+  min-height:58px;flex:none;justify-content:center;white-space:nowrap;
+  font-weight:700;letter-spacing:-.015em;line-height:1.2;
+  gap:11px;padding:13px 23px;border-radius:999px;text-decoration:none;
+  box-shadow:0 5px 19px #0207134d;touch-action:manipulation
+ }
+ #stage .strip a svg{color:currentColor;width:1.18em;height:1.18em;stroke-width:2.25}
+ #stage #explore{
+  color:#121821;background:linear-gradient(115deg,#ffe6af,#ffc669);
+  border:1px solid #fff1c9;font-size:clamp(19px,1.55vw,23px);
+  box-shadow:0 5px 20px #01081866,0 0 23px #ffbf602b
+ }
+ #stage #watch{
+  color:#fffaf0;background:#081424db;border:1px solid #ffdfaaad;
+  font-size:clamp(17px,1.32vw,20px)
+ }
+ #stage #watch .play{width:1.1em;height:1.1em;color:#ffda92}
+ #stage #watch .out{width:1em;height:1em;color:#ffdfaa}
+ #stage .strip a:focus-visible{outline:3px solid white;outline-offset:5px;box-shadow:0 0 0 6px #071225}
+ @media(hover:hover){
+  #stage .strip a:hover{transform:translateY(-3px)}
+  #stage #explore:hover{background:#ffebbc}
+  #stage #watch:hover{background:#192840;border-color:#ffdfaa}
+ }
+ #stage .strip a:active{transform:translateY(1px)}
+ @media(max-width:760px){
+  #stage .strip{padding-inline:4%;gap:12px}
+  #stage .strip a{min-height:50px;gap:7px;padding:11px 15px}
+  #stage #explore{font-size:17px}
+  #stage #watch{font-size:16px}
+ }
+ @media(max-width:490px){
+  #stage .strip{justify-content:space-between;gap:8px;padding-inline:3.5%;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+  #stage .strip .meter{display:none}
+  #stage .strip a{padding:11px clamp(10px,3.4vw,16px);gap:6px}
+  #stage #explore{font-size:clamp(15px,4.35vw,18px)}
+  #stage #watch{font-size:clamp(14px,4vw,16px)}
+  #stage #watch .out{display:none}
+ }
+ @media(max-width:365px){
+  #stage .strip a{padding-inline:9px;gap:5px;min-height:46px}
+ }
+ @media(max-width:319px){
+  #stage .strip{flex-wrap:wrap;justify-content:center}
+ }
+ @media(max-height:440px){
+  #stage .strip{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #stage .strip a{min-height:46px;padding-block:9px}
+ }
+}
+@media (prefers-reduced-motion:no-preference){
+ #stage #explore svg{animation:scrollCue 1.85s ease-in-out 3}
+ @keyframes scrollCue{0%,25%,75%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+}
 </style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><video id="film" muted playsinline preload="auto" poster="media/first.jpg" aria-hidden="true" disablepictureinpicture></video>
-<div class="strip"><a id="explore" href="#about"></a><span class="meter"><i></i></span><a id="watch" href="film.html" target="_blank" rel="noopener"></a></div></div>
+<div class="strip"><a id="explore" href="#about"></a><span class="meter"><i></i></span><a id="watch" href="film.html?v=portfolio-tour-5" target="_blank" rel="noopener"></a></div></div>
 <main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
 <footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
 <noscript>Enable JavaScript to view this interactive portfolio.</noscript>
-<script src="movie.js"></script><script src="content.js?v=kelvin-do-4"></script>
+<script src="movie.js"></script><script src="content.js?v=portfolio-tour-5"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const icon=(d,fill='none',stroke='currentColor')=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="${fill}" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${d}</svg>`
@@ -905,7 +967,7 @@ function render(){
  skillsGrid($('#skills-grid'),skills.items)
  $('footer .wrap').innerHTML='<span class="meta">'+E(g.footer)+'</span><a href="#home">'+E(g.back)+'</a>'
  $('#explore').innerHTML=E(g.scroll)+path('M12 3v17m-7-7 7 7 7-7')
- $('#watch').innerHTML=E(g.film)+arrow
+ $('#watch').innerHTML='<svg aria-hidden="true" class="play" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 4.3c0-1.46 1.6-2.34 2.83-1.58l12.2 7.7a1.86 1.86 0 0 1 0 3.16l-12.2 7.7c-1.23.76-2.83-.12-2.83-1.58Z"/></svg>'+E(g.film)+arrow
 }
 function info(text){$('#notice').textContent=text;$('dialog').showModal()}
 $('#setup').onclick=()=>info(g.sampleNote)
