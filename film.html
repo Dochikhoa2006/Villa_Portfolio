@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4K film</title>
+<style>body{margin:0;background:#070a10;color:white;font-family:system-ui}video{display:block;width:100vw;height:100dvh;object-fit:contain}p{text-align:center}</style>
+<video controls muted playsinline autoplay poster="media/first.jpg"></video><p role="status"></p>
+<script src="movie.js"></script><script>
+const film=document.querySelector('video')
+async function playFilm(){
+ let variants=film.canPlayType('video/mp4; codecs="hvc1.2.4.L153.B0"')?['villa-4k','seek-4k']:['seek-4k']
+ for(let name of variants){
+  try{
+   let url=await filmURL(name)
+   await new Promise((resolve,reject)=>{film.onloadeddata=resolve;film.onerror=reject;film.src=url})
+   film.play().catch(()=>{})
+   return
+  }catch{}
+ }
+ film.style.display='none';document.querySelector('p').textContent='The video could not load. Please reload to try again.'
+}
+playFilm()
+</script></html>
