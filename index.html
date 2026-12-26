@@ -464,11 +464,7 @@ header>.wrap{min-height:76px}
 #stage video{display:block;object-fit:contain;width:100%;height:100%;background:none}
 #stage .strip{position:absolute;bottom:0;left:0;width:100%;height:35px;background:#080c13;display:flex;align-items:center;justify-content:space-between;padding:0 6%;color:#f1f5fe;font-size:12px;letter-spacing:.025em}
 #stage video{height:calc(100% - 35px);margin-bottom:35px}
-#stage .strip a{color:white;pointer-events:auto;display:flex;align-items:center;gap:6px}
-#stage .strip a:hover{text-decoration:underline}
 #stage .strip svg{color:white;width:15px;height:15px}
-#stage .strip .meter{margin:0 24px;flex:1;height:2px;background:#333d50;overflow:hidden}
-#stage .strip .meter i{display:block;height:100%;background:#b3c3ff;transform:scaleX(var(--progress,0));transform-origin:left}
 main{position:relative;z-index:1;pointer-events:none}
 main>section{border:0;padding:0}
 main>section,main>footer{pointer-events:auto}
@@ -709,76 +705,48 @@ dialog .primary{margin-top:14px}
    #about h1 i,#about .intro b,.kicker,nav a.on{color:#fff}
  }
 }
-/* Entrance controls above the waterline */
-@media screen {
- #stage .strip{
-  height:auto;bottom:calc(clamp(24px,4.6svh,54px) + env(safe-area-inset-bottom,0px));
-  padding-inline:max(5.5vw,env(safe-area-inset-left,0px)) max(5.5vw,env(safe-area-inset-right,0px));
-  gap:clamp(16px,2.2vw,38px);text-shadow:none
- }
- #stage .strip .meter{margin:0;background:linear-gradient(90deg,#ffe0a790,#fff2de3d 55%,#fff1d77d)}
- #stage .strip a{
-  min-height:58px;flex:none;justify-content:center;white-space:nowrap;
-  font-weight:700;letter-spacing:-.015em;line-height:1.2;
-  gap:11px;padding:13px 23px;border-radius:999px;text-decoration:none;
-  box-shadow:0 5px 19px #0207134d;touch-action:manipulation
- }
- #stage .strip a svg{color:currentColor;width:1.18em;height:1.18em;stroke-width:2.25}
- #stage #explore{
-  color:#121821;background:linear-gradient(115deg,#ffe6af,#ffc669);
-  border:1px solid #fff1c9;font-size:clamp(19px,1.55vw,23px);
-  box-shadow:0 5px 20px #01081866,0 0 23px #ffbf602b
- }
- #stage #watch{
-  color:#fffaf0;background:#081424db;border:1px solid #ffdfaaad;
-  font-size:clamp(17px,1.32vw,20px)
- }
- #stage #watch .play{width:1.1em;height:1.1em;color:#ffda92}
- #stage #watch .out{width:1em;height:1em;color:#ffdfaa}
- #stage .strip a:focus-visible{outline:3px solid white;outline-offset:5px;box-shadow:0 0 0 6px #071225}
- @media(hover:hover){
-  #stage .strip a:hover{transform:translateY(-3px)}
-  #stage #explore:hover{background:#ffebbc}
-  #stage #watch:hover{background:#192840;border-color:#ffdfaa}
- }
- #stage .strip a:active{transform:translateY(1px)}
- @media(max-width:760px){
-  #stage .strip{padding-inline:4%;gap:12px}
-  #stage .strip a{min-height:50px;gap:7px;padding:11px 15px}
-  #stage #explore{font-size:17px}
-  #stage #watch{font-size:16px}
- }
- @media(max-width:490px){
-  #stage .strip{justify-content:space-between;gap:8px;padding-inline:3.5%;bottom:calc(24px + env(safe-area-inset-bottom,0px))}
-  #stage .strip .meter{display:none}
-  #stage .strip a{padding:11px clamp(10px,3.4vw,16px);gap:6px}
-  #stage #explore{font-size:clamp(15px,4.35vw,18px)}
-  #stage #watch{font-size:clamp(14px,4vw,16px)}
-  #stage #watch .out{display:none}
- }
- @media(max-width:365px){
-  #stage .strip a{padding-inline:9px;gap:5px;min-height:46px}
- }
- @media(max-width:319px){
-  #stage .strip{flex-wrap:wrap;justify-content:center}
- }
- @media(max-height:440px){
-  #stage .strip{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
-  #stage .strip a{min-height:46px;padding-block:9px}
- }
+/* Opening caption */
+#stage .strip{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+ pointer-events:none;user-select:none;height:auto;line-height:1.25;
+ bottom:calc(clamp(24px,5svh,62px) + env(safe-area-inset-bottom,0px));
+ text-shadow:var(--small-text);color:white;text-align:center
 }
+#watch{display:flex;align-items:center;gap:14px;color:#ffdda0;font-size:clamp(13px,1.03vw,17px);font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+#watch::before,#watch::after{content:"";width:clamp(32px,3vw,54px);height:1px;background:linear-gradient(90deg,transparent,currentColor)}
+#watch::after{transform:rotate(180deg)}
+#explore{font-size:clamp(19px,1.7vw,27px);font-weight:700;letter-spacing:-.025em}
+#stage .strip svg{color:#ffdda0;width:26px;height:26px;filter:drop-shadow(0 1px 3px #010618)}
 @media (prefers-reduced-motion:no-preference){
- #stage #explore svg{animation:scrollCue 1.85s ease-in-out 3}
- @keyframes scrollCue{0%,25%,75%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+ #stage .strip svg{animation:scrollCue 1.85s ease-in-out 3}
+ @keyframes scrollCue{0%,25%,75%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 }
+@media(max-height:460px){
+ #stage .strip{gap:4px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ #stage .strip svg{width:20px;height:20px}
+}
+#about>.wrap>.portrait{
+ width:clamp(205px,min(21vw,30svh),290px);max-width:68vw;height:auto;aspect-ratio:1.5;object-fit:contain;
+ margin:0 0 14px;filter:drop-shadow(0 7px 15px #020918af)
+}
+@media(max-width:760px){#about>.wrap>.portrait{width:clamp(168px,47vw,212px);margin-bottom:12px}}
+@media(max-height:730px){#about>.wrap>.portrait{max-width:25svh;margin-bottom:10px}}
+#projects .tools{
+ display:flex;flex-flow:row wrap;align-items:center;gap:7px 6px;list-style:none;
+ padding:0;margin:0 0 20px
+}
+#projects .tools li{border:1px solid #fdd99e55;background:#f3c58012;color:#ffe4b7;
+ font-weight:700;letter-spacing:.005em;font-size:12px;line-height:1.3;padding:5px 9px;border-radius:7px;overflow-wrap:anywhere}
+#projects .tools:empty{display:none}
+#projects .desc{margin-bottom:15px}
 </style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><video id="film" muted playsinline preload="auto" poster="media/first.jpg" aria-hidden="true" disablepictureinpicture></video>
-<div class="strip"><a id="explore" href="#about"></a><span class="meter"><i></i></span><a id="watch" href="film.html?v=portfolio-tour-5" target="_blank" rel="noopener"></a></div></div>
+<div class="strip"><span id="watch"></span><span id="explore"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></div></div>
 <main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
 <footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
 <noscript>Enable JavaScript to view this interactive portfolio.</noscript>
-<script src="movie.js"></script><script src="content.js?v=portfolio-tour-5"></script>
+<script src="movie.js"></script><script src="content.js?v=portfolio-6"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const icon=(d,fill='none',stroke='currentColor')=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="${fill}" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${d}</svg>`
@@ -844,37 +812,6 @@ const top='<circle cx="96" cy="58" r="4"/><circle cx="109" cy="58" r="4"/><circl
 const inner=i?`<rect width="600" height="320" fill="#b5e4d6"/><rect x="58" y="33" width="484" height="330" rx="17" fill="#122331"/><g fill="#789298">${top}</g><text x="475" y="63" fill="#8cdec8" font-size="11">● LIVE</text><text x="266" y="64" fill="#e8fff8" font-size="16" font-weight="700">Pulse</text><text x="93" y="106" fill="#95acae" font-size="14">API latency · p95</text><text x="91" y="150" fill="#fff" font-size="37" font-weight="700">124 ms</text><text x="236" y="146" fill="#6ae2bf" font-size="16">↓ 18%</text><path d="M92 185H508M92 220H508M92 255H508M92 290H508" stroke="#2a3f49"/><path d="M92 246l17-9 11 4 9-29 11 15 17-16 13 8 17-45 16 68 28-7 18 14 22-14 15 6 31-16 10 9 24-72 11 51 8-6 21 41 11-19 19 11 11-8 20 18 14-13 24-5 18-15V320H92Z" fill="url(#area)" stroke="#5df5c2" stroke-width="3" stroke-linejoin="round"/><circle cx="351" cy="162" r="5" fill="#86ffdc"/>`:`<rect width="600" height="320" fill="#c2d1ff"/><rect x="58" y="33" width="484" height="330" rx="17" fill="#fafbff"/><g fill="#b0bddb">${top}</g><text x="268" y="64" font-size="14" font-weight="700">Index</text><rect x="88" y="88" width="424" height="44" rx="9" fill="white" stroke="#829efc"/><circle cx="109" cy="109" r="7" stroke="#4368e6" stroke-width="2" fill="none"/><path d="m114 114 6 6" stroke="#4368e6" stroke-width="2"/><text x="135" y="115" font-size="15">How does a reranker work?</text><rect x="475" y="96" width="28" height="28" rx="6" fill="#2653eb"/><text x="483" y="116" font-size="18" fill="white">↑</text><text x="92" y="172" font-size="12" fill="#2853ef" font-weight="700">✦ &#160; ANSWER</text><text x="92" y="202" font-size="16">A reranker reads each candidate alongside the</text><rect x="92" y="210" width="308" height="20" fill="#dbe5ff"/><text x="92" y="226" font-size="16">query and scores how closely they match.</text><rect x="92" y="257" width="210" height="33" rx="7" fill="#edf1fb"/><text x="106" y="278" font-size="13" fill="#4561a2">01 &#160; Retrieval notes.pdf &#160; · &#160; p. 7</text>`
 return uriArtwork(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320" fill="#14203c" font-family="DM,Arial"><defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#55f4c6" stop-opacity=".4"/><stop offset="1" stop-color="#55f4c6" stop-opacity="0"/></linearGradient></defs>${inner}</svg>`)
 }
-function drawArt(){
- const project=(x,y,z)=>[242+172*(x-y),196+79*(x+y)-z]
- const pt=(...a)=>project(...a).map(v=>v.toFixed(1)).join(',')
- const surface=(x,y)=>70+58*Math.sin((x+.25)*5.1)*Math.cos((y+.27)*4.7)+15*Math.sin(y*7+x*4)
- let art=`<defs><linearGradient id="ink" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#527fff"/><stop offset=".52" stop-color="#193fee"/><stop offset="1" stop-color="#0d24a8"/></linearGradient><radialGradient id="ball" cx=".3" cy=".25" r=".73"><stop stop-color="#dceaff"/><stop offset=".39" stop-color="#5279ff"/><stop offset="1" stop-color="#1533c6"/></radialGradient><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter><pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a7b4d1"/></pattern></defs><rect width="470" height="390" fill="url(#dots)" opacity=".6"/>`
- let corners=[[0,0],[1,0],[1,1],[0,1]]
- const plane=z=>corners.map(([x,y])=>pt(x-.5,y-.5,z)).join(' ')
- art+='<polygon points="'+plane(-87)+'" fill="#2b57f6" opacity=".26" filter="url(#blur)"/>'
- for(let [x,y] of corners){x-=.5;y-=.5;art+='<path d="M'+pt(x,y,139)+'L'+pt(x,y,-118)+'" stroke="#718acd" stroke-dasharray="3 5"/>'}
- for(let z of [-73,-61,-30]){
- let sheet=z===-30
- art+='<polygon points="'+plane(z-7)+'" fill="'+(sheet?'#b9cbff':'#132bb8')+'"/><polygon points="'+plane(z)+'" fill="'+(sheet?'#eef3ff':'url(#ink)')+'" stroke="'+(sheet?'#6589ff':'#2346ea')+'"/>'
- for(let i=0;i<=12;i++){
- let x=i/12-.5
- art+='<path d="M'+pt(x,-.5,z)+'L'+pt(x,.5,z)+'M'+pt(-.5,x,z)+'L'+pt(.5,x,z)+'" opacity=".48" stroke="'+(sheet?'#79a0ff':'#89adff')+'" stroke-width=".8"/>'}
- }
- const f=(i,j)=>pt(i/30-.5,j/30-.5,surface(i/30-.5,j/30-.5))
- for(let i=0;i<30;i++){
- let d=''
- for(let j=0;j<=30;j++)d+=f(i,j)+' '
- for(let j=30;j>=0;j--)d+=f(i+1,j)+' '
- art+='<polygon points="'+d+'" fill="#f8fbff" stroke="#2a51f9" stroke-width="1.2"/>'
- for(let j=0;j<=30;j++)art+='<path d="M'+f(i,j)+'L'+f(i+1,j)+'" stroke="#2a51f9" stroke-width="1.15"/>'
- }
- for(let [i,j,r] of [[27,12,11],[6,23,7],[4,2,5],[26,28,6]]){
- let x=i/30-.5,y=j/30-.5,[a,b]=project(x,y,surface(x,y))
- art+='<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="url(#ball)"/>'}
- for(let [x,y] of [[34,36],[438,36],[34,343],[438,343]])art+='<path d="M'+(x-5)+' '+y+'h10m-5 -5v10" stroke="#3152ad" stroke-width="1.2"/>'
- $('#art').innerHTML=art
-}
-
 const reference=[["Languages",["Python","C/C++","Java","JavaScript/TypeScript","Go","SQL","HTML/CSS"],[[128,198],[297,198],[466,198],[634,198],[213,356],[381,356],[550,356]]],["AI/ML",["PyTorch","TensorFlow","LangChain","LlamaIndex","CrewAI","RAG","MCP","vLLM","CUDA Graphs"],[[873,132],[1041,132],[1210,132],[1379,132],[873,263],[1041,263],[1210,263],[1379,263],[1126,393]]],["Backend",["FastAPI","REST APIs","PostgreSQL","MongoDB","Redis","Kafka"],[[128,668],[297,668],[466,668],[634,668],[297,799],[466,799]]],["Cloud/DevOps",["AWS","Azure","GCP","Docker","Kubernetes","Linux","Git","CI/CD"],[[873,668],[1041,668],[1210,668],[1379,668],[873,799],[1041,799],[1210,799],[1379,799]]],["ML Systems",["Hybrid Retrieval","Reranking","ONNX Runtime","A/B Testing","Load Testing","P50/P95 Monitoring"],[[501,1044],[669,1044],[838,1044],[1006,1044],[669,1203],[838,1203]]]]
 function skillsGrid(mount,items,edit){
  mount.className='skillMount'
@@ -920,7 +857,7 @@ function roleCard(j,type){
  const date=j.end?spanDate(j.a,j.b):j.future?'Starts '+labelDate(j.a):labelDate(j.a)+' – '+E(d.present)
  const art=artwork(artURL(j.image)||fallback(j),E(j.imageAlt||j.name))
  const role=j.title?'<h3 class="role-name">'+E(j.title)+'</h3>':''
- return `<article id="${type}-role-${j.id}" tabindex="-1" class="position${type==='work'&&/^nokia$/i.test(j.name.trim())?' nokia':''}">${art}<div class="roletext"><div class="dateinfo"><b class="period-label">${path('M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18')}${j.future&&j.end?'Upcoming · ':''}${date}</b>${role}</div>${j.description?'<p>'+E(j.description)+'</p>':''}<div class="linksrow">${link}</div></div></article>`
+ return `<article id="${type}-role-${j.id}" tabindex="-1" class="position${type==='work'&&/^nokia$/i.test(j.name.trim())?' nokia':''}">${art}<div class="roletext"><div class="dateinfo"><b class="period-label">${path('M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18')}${date}</b>${role}</div>${j.description?'<p>'+E(j.description)+'</p>':''}<div class="linksrow">${link}</div></div></article>`
 }
 const heading=(s,suffix='')=>`<div class="heading"><div><div class="kicker">${E(s.kicker)}</div><h2>${E(s.heading)}</h2></div>${suffix}</div>`
 function formatExperience(total){
@@ -958,16 +895,15 @@ function render(){
  if(!f.link)return '<span class="link unavailable" title="'+E(g.missing)+'" aria-disabled="true">'+img+E(f.label)+'</span>'
  return anchor(f.link,key==='Phone'?f.label+' '+f.link:f.label,'link',img+E(f.label)+arrow,['web','web','email','tel'][i])
  }).join('')
- $('#about .wrap').innerHTML=`<div><div class="kicker">${E(a.kicker)}</div><h1>${E(a.greeting)} <i>${E(a.firstName)}</i></h1><p class="intro">${E(a.before)} <b>${E(a.emphasis)}</b> ${E(a.after)}</p><div class="contact">${buttons}</div></div>`+(artURL(a.artwork)?`<img class="portrait" src="${E(a.artwork)}" alt="${E(a.artAlt)}">`:'<svg id="art" viewBox="0 0 480 390" aria-hidden="true"></svg>')
- if($('#art'))drawArt()
+ $('#about .wrap').innerHTML=`<div><div class="kicker">${E(a.kicker)}</div><h1>${E(a.greeting)} <i>${E(a.firstName)}</i></h1><p class="intro">${E(a.before)} <b>${E(a.emphasis)}</b> ${E(a.after)}</p><div class="contact">${buttons}</div></div>`+(artURL(a.artwork)?`<img class="portrait" src="${E(a.artwork)}" alt="${E(a.artAlt)}">`:'')
  for(let k of ['work','lead'])$('#'+k+' .wrap').innerHTML=timeline(k)
  const projects=cfg.projects,skills=cfg.skills
- $('#projects .wrap').innerHTML=heading(projects)+'<div class="projects">'+projects.items.map((p,i)=>anchor(p.link,p.name+' · GitHub','project',artwork(artURL(p.image)||(p.name===['Index','Pulse'][i]?mockSVG(i):fallback({name:p.name,i:6})),E(p.imageAlt||p.name))+`<div class="prose"><p class="desc">${E(p.description)}</p><div class="labels"><span class="meta">${E(p.tools)}</span><span class="btn">${github} ${E(projects.linkLabel)} ${arrow}</span></div></div>`)).join('')+'</div>'
+ $('#projects .wrap').innerHTML=heading(projects)+'<div class="projects">'+projects.items.map((p,i)=>anchor(p.link,p.name+' · '+p.tools+' · GitHub','project',artwork(artURL(p.image)||(p.name===['Index','Pulse'][i]?mockSVG(i):fallback({name:p.name,i:6})),E(p.imageAlt||p.name))+`<div class="prose"><p class="desc">${E(p.description)}</p><ul class="tools">${(p.tools||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>'<li>'+E(t)+'</li>').join('')}</ul><div class="labels"><span class="btn">${github} ${E(projects.linkLabel)} ${arrow}</span></div></div>`)).join('')+'</div>'
  $('#skills .wrap').innerHTML=heading(skills)+'<div id="skills-grid"></div>'
  skillsGrid($('#skills-grid'),skills.items)
  $('footer .wrap').innerHTML='<span class="meta">'+E(g.footer)+'</span><a href="#home">'+E(g.back)+'</a>'
- $('#explore').innerHTML=E(g.scroll)+path('M12 3v17m-7-7 7 7 7-7')
- $('#watch').innerHTML='<svg aria-hidden="true" class="play" viewBox="0 0 24 24" fill="currentColor"><path d="M5.5 4.3c0-1.46 1.6-2.34 2.83-1.58l12.2 7.7a1.86 1.86 0 0 1 0 3.16l-12.2 7.7c-1.23.76-2.83-.12-2.83-1.58Z"/></svg>'+E(g.film)+arrow
+ $('#watch').textContent=g.film
+ $('#explore').textContent=g.scroll
 }
 function info(text){$('#notice').textContent=text;$('dialog').showModal()}
 $('#setup').onclick=()=>info(g.sampleNote)
