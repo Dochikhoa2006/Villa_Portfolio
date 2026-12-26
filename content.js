@@ -20,8 +20,7 @@ window.PORTFOLIO = {
     "emphasis": "Concordia University",
     "after": "in Montréal. I love figuring things out with other people, from tutoring classmates in programming to building a CRM assistant with the team at FPT Software.",
     "artwork": "content/hero.webp",
-    "artAlt": "A gold probability bell curve with a network of sapphire and ivory nodes.",
-    "aside": "I was going to keep this portfolio simple. Anyway, welcome to the villa!"
+    "artAlt": "A gold probability bell curve with a network of sapphire and ivory nodes."
   },
   "contact": {
     "LinkedIn": {

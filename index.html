@@ -1,7 +1,7 @@
 <!doctype html><html lang="en" data-dream="intro"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>I'm Kelvin.</title><meta name="theme-color" content="#070b14">
 <link rel="preload" as="image" href="media/flow/table.webp">
-<link rel="preload" as="script" href="content.js?v=flow3">
+<link rel="preload" as="script" href="content.js?v=arrival4">
 <script>
 if ('scrollRestoration' in history) history.scrollRestoration='manual'
 if(location.hash)history.replaceState(null,'',location.pathname+location.search)
@@ -943,8 +943,6 @@ header .reach-link svg{width:19px;height:19px}
 @media (prefers-reduced-motion:reduce){#home #about .strip svg{animation:none!important}}
 @media screen {
  #home footer .wrap.reveal{translate:0 0}
- /* The standalone film always displays the full 16:9 frame. The reading backdrop fills the viewport. */
- html[data-dream="tour"] #stage video{object-fit:cover}
  #home #about .strip{gap:5px}
  #home #about>.wrap>.portrait{max-height:15svh}
  #home #about h1{margin:10px 0 16px}
@@ -1006,6 +1004,40 @@ header .reach-link svg{width:19px;height:19px}
 @property --passed{syntax:"<length>";inherits:false;initial-value:0px}
 #quality-menu a[aria-disabled]{opacity:.64;cursor:default}
 #quality-menu a[aria-disabled]:hover{background:transparent}
+@media screen{
+ /* Keep one aspect ratio and a stable centre as the scrollbar appears. */
+ #stage{width:100vw;overflow:hidden;--fill:1}
+ #stage video{object-fit:contain;transform-origin:center;transform:scale(1)}
+ html[data-dream="tour"] #stage video{transform:scale(var(--fill));transition:transform 1.45s cubic-bezier(.32,0,.2,1)}
+ html[data-dream="outro"] #stage video{transition:transform 1s cubic-bezier(.35,0,.26,1)}
+ html[data-dream="tour"] :is(header,#about .strip){animation:arrival .64s ease-out both}
+ #home main>.cue:first-child{height:clamp(40px,7svh,82px)}
+ @keyframes arrival{from{opacity:0}to{opacity:1}}
+ #replay{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:18;
+  border:0;border-radius:50%;padding:0;color:#fff1d6;background:transparent;
+  width:clamp(78px,10vmin,108px);aspect-ratio:1;cursor:pointer;
+  font:700 clamp(16px,2.3vmin,21px)/1.25 DM,Arial,sans-serif;animation:arrival .45s ease-out both}
+ #replay[hidden]{display:none}
+ #replay svg{display:block;width:100%;height:100%;background:#071524d9;border:1.5px solid #ffebc8e0;
+  box-shadow:0 6px 32px #020a16a3,inset 0 0 0 5px #ffebc80d;
+  border-radius:50%;transition:background .2s,transform .2s,color .2s}
+ #replay span{position:absolute;left:50%;top:calc(100% + 15px);transform:translateX(-50%);
+  width:max-content;max-width:90vw;color:white;letter-spacing:-.01em;
+  padding:7px 15px;border-radius:24px;background:#071524cd;
+  text-shadow:0 1px 3px #020814,0 2px 12px #020814,0 0 26px #000}
+ #replay:focus-visible{outline:3px solid #ffe3b8;outline-offset:6px}
+ @media(hover:hover){#replay:hover svg{transform:scale(1.06);color:#101a2a;background:#ffe4bd}}
+ #replay:active svg{transform:scale(.97)}
+}
+@media screen and (max-aspect-ratio:1/1){
+ html[data-dream="tour"] #stage video{transition-duration:2.15s}
+ html[data-dream="outro"] #stage video{transition-duration:1.35s}
+}
+@media(prefers-reduced-motion:reduce){
+ #home main>.cue:first-child{height:0}
+ html[data-dream="tour"] #stage video{transform:none}
+ html[data-dream="tour"] :is(header,#about .strip),#replay{animation:none}
+}
 </style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="preferences"><button type="button" id="quality-button" aria-expanded="false" aria-controls="quality-menu" aria-label="Video quality"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h4m4 0h6M3 14h7m4 0h3"/><circle cx="9" cy="5" r="2.3"/><circle cx="12" cy="14" r="2.3"/></svg><span>Auto</span></button><div id="quality-menu" hidden></div><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><video id="film" muted playsinline preload="auto" poster="media/flow/table.webp" disableremoteplayback aria-hidden="true" disablepictureinpicture></video>
@@ -1013,13 +1045,14 @@ header .reach-link svg{width:19px;height:19px}
 <main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div><div class="strip"><span id="watch"></span><span id="explore"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></div></section><section id="capabilities" aria-labelledby="can-title"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
 <section id="connect" aria-labelledby="reach-title"><div class="wrap"></div></section><footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
 <noscript>Enable JavaScript to view this interactive portfolio. <span lang="fr">Activez JavaScript pour consulter ce portfolio interactif.</span></noscript>
+<button type="button" id="replay" hidden><svg viewBox="0 0 72 72" aria-hidden="true"><path d="M28 21.8a2 2 0 0 0-3 1.75v24.9a2 2 0 0 0 3 1.75L50.5 37.7a1.97 1.97 0 0 0 0-3.4Z" fill="currentColor"/></svg><span></span></button>
 <div id="dream-control" hidden>
  <span id="dream-status" role="status"></span>
  <progress aria-label="Loading" max="1"></progress>
  <button id="play-film" type="button" hidden></button>
  <a hidden id="go-auto"></a><button id="continue-text" type="button" hidden></button>
 </div>
-<script src="content.js?v=flow3"></script>
+<script src="content.js?v=arrival4"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const icon=(d,fill='none',stroke='currentColor')=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="${fill}" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${d}</svg>`
@@ -1133,7 +1166,7 @@ function frenchVersion(base){
  const groups=['Langages','IA et apprentissage automatique','Développement côté serveur','Infonuagique et DevOps','Systèmes d’apprentissage automatique']
  return {...base,
   general:{...base.general,pageTitle:'Je suis Kelvin.',back:'Haut de page ↑',scroll:'Faites défiler pour explorer',film:'Visite du portfolio',missing:'Ce lien n’est pas encore disponible.'},
-  about:{...base.about,nav:'Profil',kicker:'À propos de moi',greeting:'Je suis',before:'Salut ! J’étudie à',emphasis:'l’Université Concordia',after:'à Montréal. J’aime résoudre des problèmes à plusieurs. J’ai aidé des camarades en programmation et participé à la création d’un assistant CRM chez FPT Software.',aside:'Je voulais faire un portfolio tout simple. Bref, bienvenue dans la villa !',artAlt:'Courbe de Gauss dorée traversée par un réseau de points bleu saphir et ivoire.'},
+  about:{...base.about,nav:'Profil',kicker:'À propos de moi',greeting:'Je suis',before:'Salut ! J’étudie à',emphasis:'l’Université Concordia',after:'à Montréal. J’aime résoudre des problèmes à plusieurs. J’ai aidé des camarades en programmation et participé à la création d’un assistant CRM chez FPT Software.',artAlt:'Courbe de Gauss dorée traversée par un réseau de points bleu saphir et ivoire.'},
   contact:{...base.contact,Gmail:{...base.contact.Gmail,label:'Courriel'},Phone:{...base.contact.Phone,label:'Téléphone'}},
   work:{...base.work,nav:'Stages',kicker:'Parcours',heading:'Expérience professionnelle',singular:'stage',plural:'stages',items:jobs(base.work.items,[
    ['Stagiaire en génie logiciel','Stage prévu pour l’hiver 2027'],
@@ -1303,7 +1336,7 @@ function render(){
  if(!f.link)return '<span class="link unavailable" title="'+E(g.missing)+'" aria-disabled="true">'+img+E(f.label)+'</span>'
  return anchor(f.link,key==='Phone'?f.label+' '+f.link:f.label,'link',img+E(f.label)+arrow,['web','web','email','tel'][i])
  }).join('')
- $('#about .wrap').innerHTML=`<div><div class="kicker">${E(a.kicker)}</div><h1>${E(a.greeting)} <i>${E(a.firstName)}</i></h1><p class="intro">${E(a.before)} <b>${E(a.emphasis)}</b> ${E(a.after)}</p>${a.aside?'<p class="intro">'+E(a.aside)+'</p>':''}<div class="contact">${buttons}</div></div>`+(artURL(a.artwork)?`<img decoding="async" class="portrait" width="600" height="422" data-cover="${E(a.artwork)}" alt="${E(a.artAlt)}">`:'')
+ $('#about .wrap').innerHTML=`<div><div class="kicker">${E(a.kicker)}</div><h1>${E(a.greeting)} <i>${E(a.firstName)}</i></h1><p class="intro">${E(a.before)} <b>${E(a.emphasis)}</b> ${E(a.after)}</p><div class="contact">${buttons}</div></div>`+(artURL(a.artwork)?`<img decoding="async" class="portrait" width="600" height="422" data-cover="${E(a.artwork)}" alt="${E(a.artAlt)}">`:'')
  for(let k of ['work','lead'])$('#'+k+' .wrap').innerHTML=timeline(k)
  const projects=cfg.projects,skills=cfg.skills
  $('#projects .wrap').innerHTML=heading(projects)+'<div class="projects">'+projects.items.map((p,i)=>anchor(p.link,p.name+' · '+p.tools+' · GitHub','project',artwork(artURL(p.image)||(p.name===['Index','Pulse'][i]?mockSVG(i):fallback({name:p.name,i:6})),E(p.imageAlt||p.name))+`<div class="prose"><p class="desc">${E(p.description)}</p><ul class="tools">${(p.tools||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>'<li>'+E(t)+'</li>').join('')}</ul><div class="labels"><span class="btn">${github} ${E(projects.linkLabel)} ${arrow}</span></div></div>`)).join('')+'</div>'
@@ -1316,7 +1349,7 @@ function render(){
   number.textContent=String(index+1).padStart(2,'0')
   label.prepend(number,document.createTextNode(' '))
  })
- $('footer .wrap').innerHTML=`<span class="meta">${E(g.footer)}</span><div class="return"><button id="dive" disabled type="button" aria-describedby="dive-help"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v13m-6-6 6 6 6-6M2 21q3-3 7 0t7 0 7 0 7 0M2 27q3-3 7 0t7 0 7 0 7 0"/></svg>${fr?'Plonger':'Dive in'}</button><small id="dive-help">${fr?'Voir la fin et recommencer la visite':'Play the finale and restart the tour'}</small></div>`
+ $('footer .wrap').innerHTML=`<span class="meta">${E(g.footer)}</span><div class="return"><button id="dive" disabled type="button" aria-describedby="dive-help"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v13m-6-6 6 6 6-6M2 21q3-3 7 0t7 0 7 0 7 0M2 27q3-3 7 0t7 0 7 0 7 0"/></svg>${fr?'Plonger':'Dive in'}</button><small id="dive-help">${fr?'Voir la fin de la visite':'Watch the finale'}</small></div>`
  $('#watch').textContent=g.film
  $('#explore').textContent=g.scroll
 }
@@ -1395,6 +1428,7 @@ function notice(text,action='',callback=null,allowRead=false){
 }
 function hideControl(){control.hidden=true;clearTimeout(waitTimer)}
 function lock(next){
+ lastSeek=-1
  phase=next
  root.dataset.dream=next
  const locked=next!=='tour'
@@ -1405,27 +1439,34 @@ function lock(next){
   if(location.hash)history.replaceState(null,'',location.pathname+location.search)
  }
 }
+let lastSeek=-1
+function atFrame(n){
+ if(lastSeek===n&&!movie.seeking&&Math.abs(movie.currentTime-n/FPS)<.101)return true
+ return currentFrame()===n
+}
 function currentFrame(){return Math.floor(movie.currentTime*FPS+.0001)}
 function syncDive(){
  const dive=$('#dive')
  dive.parentElement.hidden=offline
- const unavailable=offline||phase!=='tour'||pendingFrame!==POOL||movie.seeking||currentFrame()!==POOL||movie.readyState<2
+ const unavailable=offline||phase!=='tour'||pendingFrame!==POOL||movie.seeking||!atFrame(POOL)||movie.readyState<2
  if(dive.disabled!==unavailable)dive.disabled=unavailable
 }
 function seek(){
- if(phase!=='tour'||offline||movie.readyState<1||movie.seeking||movie.error)return
- if(currentFrame()!==pendingFrame){
+ if(guide||phase!=='tour'||offline||movie.readyState<1||movie.seeking||movie.error)return
+ if(!atFrame(pendingFrame)){
   if(priming&&manual&&!blobURL)return
   const ranges=movie.seekable
   if(!manual&&/^\d+$/.test(source)&&(!ranges.length||ranges.end(ranges.length-1)===0)){
    load(source,true)
    return
   }
+  lastSeek=pendingFrame
   movie.currentTime=(pendingFrame+.08)/FPS
  }
  syncDive()
 }
 function measure(defer){
+ leadHeight=lead.offsetHeight
  bar=$('header').offsetHeight
  root.style.setProperty('--bar',bar+'px')
  extent=Math.max(content.offsetTop+content.offsetHeight-innerHeight,1)
@@ -1449,7 +1490,7 @@ function update(){
  // The final frame is held as soon as the entire dive button enters view.
  const stop=last?extent-Math.min(68,(extent-coords[i])*.2):coords[i+1]
  const frac=clamp((y-coords[i])/Math.max(1,stop-coords[i]))
- pendingFrame=last&&y>=stop?POOL:Math.min(sceneStart[i+1]-1,sceneStart[i]+Math.floor((sceneStart[i+1]-sceneStart[i])*frac))
+ pendingFrame=i===0?aboutFrame(y):last&&y>=stop?POOL:Math.min(sceneStart[i+1]-1,sceneStart[i]+Math.floor((sceneStart[i+1]-sceneStart[i])*frac))
  if(i!==active){
   active=i
   const navIndex=[0,0,1,2,3,4,5][i]
@@ -1464,16 +1505,63 @@ function stopWatch(){
  if(rvfc)movie.cancelVideoFrameCallback?.(rvfc)
  rvfc=monitor=0
 }
+// Keep the decoder running past the water. Only the last little part of the
+// cue coasts to a stop after the film hands control to scroll position.
+const replay=$('#replay'),stage=$('#stage'),lead=$('main>.cue')
+const HANDOFF=214
+let guide=null,guideRAF=0,landed=HANDOFF,leadHeight=0
+function sizeFilm(){
+ const ratio=(movie.videoWidth||16)/(movie.videoHeight||9)
+ const viewport=stage.clientWidth/Math.max(1,stage.clientHeight)
+ const scale=Math.max(viewport/ratio,ratio/viewport)
+ stage.style.setProperty('--fill',scale)
+}
+addEventListener('resize',sizeFilm,{passive:true})
+movie.addEventListener('loadedmetadata',sizeFilm)
+sizeFilm()
+function aboutFrame(y){
+ if(leadHeight<1)return WATER+Math.floor((226-WATER)*clamp(y/Math.max(1,coords[1])))
+ const point=leadHeight*.7
+ if(y<point)return WATER+Math.round((landed-WATER)*y/point)
+ const ratio=clamp((y-leadHeight)/Math.max(1,coords[1]-leadHeight))
+ return Math.min(225,landed+Math.floor((226-landed)*ratio))
+}
+function finishGuide(){
+ if(!guide)return
+ cancelAnimationFrame(guideRAF)
+ guide=null
+ movie.pause()
+ update()
+}
+function autoStep(now){
+ if(!guide||phase!=='tour')return
+ const elapsed=Math.max(0,now-guide.start)
+ if(!movie.paused&&(currentFrame()>=HANDOFF||elapsed>=1050)){
+  movie.pause()
+  landed=Math.min(225,Math.max(WATER,currentFrame()))
+ }
+ const p=clamp(elapsed/2000)
+ window.scrollTo({top:Math.round(leadHeight*(1-(1-p)**3)),behavior:'instant'})
+ if(p>=1||still.matches||document.hidden){finishGuide();return}
+ guideRAF=requestAnimationFrame(autoStep)
+}
+for(const ev of ['wheel','touchstart','pointerdown','keydown']){
+ window.addEventListener(ev,finishGuide,{passive:true,capture:true})
+}
 function openTour(){
  stopWatch()
- movie.pause()
  hideControl()
  window.scrollTo({top:0,behavior:'instant'})
+ const coast=!offline&&!still.matches&&!document.hidden&&!movie.paused
+ if(coast)guide={start:performance.now()}
+ else movie.pause()
+ landed=HANDOFF
  lock('tour')
  prepareArtwork();mountArt()
  pendingFrame=WATER
  measure()
  observeReveals()
+ if(coast)guideRAF=requestAnimationFrame(autoStep)
  if(entering){
   entering=false
   const title=$('#about h1')
@@ -1481,6 +1569,34 @@ function openTour(){
   title.focus({preventScroll:true})
  }
 }
+// Keep the final shot visible while the same muted video seeks back to
+// frame zero. The only way out of replay is activation of the play button.
+function showReplay(){
+ if(phase!=='replay'||movie.seeking||movie.readyState<2||movie.currentTime>=1/FPS||!replay.hidden)return
+ replay.querySelector('span').textContent=say('Start tour again','Revoir la visite')
+ replay.hidden=false
+ replay.focus({preventScroll:true})
+}
+function parkFilm(){
+ if(phase!=='outro')return
+ stopWatch();hideControl()
+ resume=false;blocked=false;priming=false
+ lock('replay')
+ movie.pause()
+ window.scrollTo({top:0,behavior:'instant'})
+ startAt=0
+ movie.currentTime=0
+ showReplay()
+}
+movie.addEventListener('seeked',showReplay)
+movie.addEventListener('loadeddata',showReplay)
+movie.addEventListener('canplay',showReplay)
+replay.addEventListener('click',()=>{
+ if(phase!=='replay'||replay.hidden)return
+ replay.hidden=true
+ lock('intro')
+ playFilm()
+})
 function watchWater(){
  stopWatch()
  if(phase!=='intro')return
@@ -1502,14 +1618,14 @@ function needTap(){
  notice(say('The tour is paused','Visite en pause'),say('Continue playback','Continuer la lecture'),playFilm)
 }
 function playFilm(){
- if(phase==='tour'||offline||document.hidden)return
+ if(phase==='tour'||phase==='replay'||offline||document.hidden)return
  priming=false;blocked=false;clearTimeout(slowTimer)
  hideControl()
  movie.muted=true
  const id=serial
  if(phase==='intro')watchWater()
  movie.play().catch(error=>{
-  if(id!==serial||movie.error||document.hidden||phase==='tour')return
+  if(id!==serial||movie.error||document.hidden||phase==='tour'||phase==='replay')return
   if(error.name==='NotSupportedError')failed(true)
   else needTap()
  })
@@ -1517,7 +1633,7 @@ function playFilm(){
 function stalled(){
  clearTimeout(waitTimer)
  const id=serial
- if(phase==='tour'||priming)return
+ if(phase==='tour'||phase==='replay'||priming)return
  waitTimer=setTimeout(()=>{
   if(id!==serial||phase==='tour'||movie.paused||movie.readyState>=3)return
   if(selected==='auto'&&lower(true))return
@@ -1536,27 +1652,22 @@ movie.addEventListener('playing',()=>{
   }
 })
 movie.addEventListener('pause',()=>{
- if(!priming&&phase!=='tour'&&!movie.ended&&!movie.error&&!document.hidden&&movie.readyState>=2&&movie.paused&&control.hidden)needTap()
+ if(!priming&&(phase==='intro'||phase==='outro')&&!movie.ended&&!movie.error&&!document.hidden&&movie.readyState>=2&&movie.paused&&control.hidden)needTap()
 })
-movie.addEventListener('ended',()=>{
- if(phase!=='outro')return
- lock('intro')
- window.scrollTo({top:0,behavior:'instant'})
- movie.currentTime=0
- playFilm()
-})
+movie.addEventListener('ended',parkFilm)
 movie.addEventListener('seeked',seek)
 movie.addEventListener('loadeddata',seek)
 movie.addEventListener('timeupdate',()=>{if(phase==='intro'&&!movie.paused&&movie.currentTime>=WATER/FPS)openTour()})
 let resume=false
 document.addEventListener('visibilitychange',()=>{
- if(phase==='tour')return
+ if(phase==='tour'||phase==='replay'){if(document.hidden)finishGuide();return}
  if(document.hidden){resume=!movie.paused;movie.pause()}
  else if(resume){resume=false;playFilm()}
  else if(!priming&&movie.paused&&control.hidden)needTap()
 })
 $('footer').addEventListener('click',event=>{
  if(!event.target.closest('#dive')||$('#dive').disabled||phase!=='tour')return
+ finishGuide()
  entering=true
  lock('outro')
  playFilm()
@@ -1593,11 +1704,11 @@ async function assemble(name,id){
  return URL.createObjectURL(blob)
 }
 // Auto uses regular, fast-start MP4s on the critical path. The larger streams
-// are requested only on capable high-resolution screens or by explicit choice.
+// are only requested when a visitor explicitly chooses them.
 const autoLink=$('#go-auto')
 const hevc=!!(movie.canPlayType('video/mp4; codecs="hvc1.2.4.H183.90"')||movie.canPlayType('video/mp4; codecs="hvc1"'))
 const requested=new URL(location.href).searchParams.get('quality')
-let selected=['4k','8k'].includes(requested)?requested:'auto'
+let selected=['1080p','4k','8k'].includes(requested)?requested:'auto'
 const limit=n=>new Promise(ok=>setTimeout(()=>ok(null),n))
 const ladder=['360','480','720','1080','ultra','master']
 let estimate=0,startedAt=0,priming=false,startAt=0,tries=0,slowTimer,streamLib,blocked=false
@@ -1641,23 +1752,44 @@ async function connection(){
  if(sample)return hint&&hint<8?Math.min(sample,hint*1.3):sample
  return hint||3.5
 }
-async function supports4K(){
- if(!navigator.mediaCapabilities?.decodingInfo)return false
+// 1080p High Level 4.0, 24 fps. The busiest measured second is 3.89 Mbit.
+// 4K and original 8K stay opt-in. No extra speed-test downloads.
+async function canDecodeHD(){
+ const type='video/mp4; codecs="avc1.640028"'
+ const fallback=()=>!!movie.canPlayType(type)&&!(navigator.deviceMemory<=2||navigator.hardwareConcurrency<=2)
+ if(!navigator.mediaCapabilities?.decodingInfo)return fallback()
  try{
-  const check=await Promise.race([navigator.mediaCapabilities.decodingInfo({type:'file',video:{contentType:'video/mp4; codecs="avc1.640033"',width:3840,height:2160,bitrate:10000000,framerate:24}}),limit(90)])
-  return check?.supported&&check.smooth&&check.powerEfficient
- }catch{return false}
+  const check=await Promise.race([navigator.mediaCapabilities.decodingInfo({
+   type:'file',video:{contentType:type,width:1920,height:1080,bitrate:3900000,framerate:24}
+  }),limit(100)])
+  return check?check.supported&&check.smooth:fallback()
+ }catch{return fallback()}
 }
 async function chooseQuality(){
  estimate=await connection()
  const width=Math.max(innerWidth,innerHeight)*Math.min(2,devicePixelRatio||1)
- const small=(navigator.deviceMemory&&navigator.deviceMemory<=2)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)
  if(estimate<.99)return '360'
  if(estimate<2.2||width<=800)return '480'
- if(estimate<5.5||small||width<=1350)return '720'
- if(estimate>=36&&width>=2600&&await supports4K())return 'ultra'
- return '1080'
+ if(estimate<5||width<=1280)return '720'
+ return await canDecodeHD()?'1080':'720'
 }
+// Correct an optimistic decoder report only after two sustained windows.
+// Measure normal playback, never manual seeks or background-tab throttling.
+let sampleFrames=null
+function checkDecode(){
+ if(phase!=='intro'||selected!=='auto'||source!=='1080'||document.hidden||movie.paused||movie.seeking||movie.readyState<3||movie.currentTime>6){
+  sampleFrames=null
+  return
+ }
+ const q=movie.getVideoPlaybackQuality?.()
+ if(!q)return
+ const prev=sampleFrames
+ if(prev&&q.totalVideoFrames-prev.total<32)return
+ const bad=prev&&(q.droppedVideoFrames-prev.dropped)>.22*(q.totalVideoFrames-prev.total)
+ sampleFrames={total:q.totalVideoFrames,dropped:q.droppedVideoFrames,bad}
+ if(bad&&prev.bad){sampleFrames=null;lower()}
+}
+movie.addEventListener('timeupdate',checkDecode)
 function loadScript(file){
  return new Promise((resolve,reject)=>{
   const s=document.createElement('script')
@@ -1678,12 +1810,13 @@ function qualityMessage(){
  autoLink.hidden=selected==='auto'
 }
 function waitingForMedia(){
- if(phase==='tour'||offline||!movie.paused||blocked)return
+ if(phase==='tour'||phase==='replay'||offline||!movie.paused||blocked)return
  notice(say('Loading','Chargement')+' · '+qualityText())
  qualityMessage()
 }
 function prime(id){
  if(id!==serial||offline||movie.error||!priming||blocked)return
+ if(phase==='replay'){priming=false;hideControl();showReplay();return}
  if(phase==='tour'){priming=false;hideControl();seek();return}
  if(phase!=='intro'||manual){begin(id);return}
  const now=performance.now(),t=movie.currentTime
@@ -1692,7 +1825,7 @@ function prime(id){
  for(let i=0;i<movie.buffered.length;i++){
   if(movie.buffered.start(i)<=t+.05&&movie.buffered.end(i)>t)ahead=movie.buffered.end(i)-t
  }
- const left=WATER/FPS-t
+ const left=(still.matches?WATER:HANDOFF)/FPS-t
  // Start with a short cushion when bytes are arriving quickly. On a slow
  // connection, build just enough lead to reach the pond without stopping.
  let cushion=source==='master'?left+.08:Math.min(left+.08,Math.max(.48,left*(1-Math.min(1,ahead/elapsed*.68))+.3))
@@ -1709,6 +1842,7 @@ function begin(id){
  if(id!==serial)return
  clearTimeout(slowTimer)
  priming=false
+ if(phase==='replay'){showReplay();return}
  if(document.hidden){resume=true;return}
  playFilm()
 }
@@ -1722,6 +1856,7 @@ function lower(urgent=false){
 }
 function failed(codec=false){
  if(offline)return
+ finishGuide();replay.hidden=true
  stopWatch()
  clearTimeout(waitTimer);clearTimeout(slowTimer)
  if(!manual&&!codec&&selected!=='auto'&&tries<2){load(source,true);return}
@@ -1744,10 +1879,12 @@ browse.onclick=()=>{
 }
 async function load(variant,asBlob=false){
  const id=++serial
+ sampleFrames=null;lastSeek=-1
  clearTimeout(slowTimer);clearTimeout(waitTimer);stopWatch()
  priming=true;blocked=false;manual=asBlob;source=variant;tries++
  prefs()
- if(phase==='tour')startAt=pendingFrame/FPS
+ if(phase==='replay')startAt=0
+ else if(phase==='tour')startAt=pendingFrame/FPS
  else if(phase==='outro')startAt=Math.max(movie.currentTime,POOL/FPS)
  else if(movie.currentTime<WATER/FPS)startAt=Math.max(0,movie.currentTime)
  meter.removeAttribute('value')
@@ -1793,7 +1930,7 @@ async function initSource(){
  window.scrollTo({top:0,behavior:'instant'})
  if(selected==='8k'&&!hevc)selected='auto'
  let variant
- try{variant=selected==='4k'?'ultra':selected==='8k'?'master':await chooseQuality()}catch{variant='720'}
+ try{variant=selected==='1080p'?'1080':selected==='4k'?'ultra':selected==='8k'?'master':await chooseQuality()}catch{variant='720'}
  load(variant)
 }
 // Give the opening scene first use of a constrained connection.
@@ -1804,7 +1941,7 @@ function warmArtwork(id){
  for(let i=0;i<ranges.length;i++){
   if(ranges.start(i)<=t+.05)until=ranges.end(i)
  }
- if(until>=WATER/FPS+.1||t>=6.7)prepareArtwork()
+ if(until>=HANDOFF/FPS+.1||t>=6.7)prepareArtwork()
  else setTimeout(()=>warmArtwork(id),250)
 }
 // A proxy may ignore Range requests. Convert just the selected small MP4
@@ -1843,14 +1980,14 @@ const opts=$('#quality-menu'),toggle=$('#quality-button')
 function closeOptions(){opts.hidden=true;toggle.setAttribute('aria-expanded','false')}
 function prefs(){
  const name=say('Video quality','Qualité vidéo')
- toggle.title=name
+ toggle.title=name+' · '+qualityText()
  toggle.setAttribute('aria-label',name)
- toggle.querySelector('span').textContent=selected==='auto'?'Auto':selected.toUpperCase()
- const choices=[['auto','Auto',qualityText()],['4k','4K','32 MB'],['8k',say('Original 8K','8K originale'),hevc?'500 MB':say('Unsupported','Non prise en charge')]]
+ toggle.querySelector('span').textContent=selected==='auto'?'Auto':selected==='1080p'?'1080p':selected.toUpperCase()
+ const choices=[['auto','Auto',qualityText()],['1080p','1080p · Full HD','8.7 MB'],['4k','4K','32 MB'],['8k',say('Original 8K','8K originale'),hevc?'500 MB':say('Unsupported','Non prise en charge')]]
  opts.innerHTML='<strong>'+name+'</strong>'
  for(const [key,label,size] of choices){
   const item=document.createElement('a')
-  item.innerHTML=label+'<span>'+size.replace(' MB',fr?' Mo':' MB')+'</span>'
+  item.innerHTML=label+'<span>'+(fr?size.replace(' MB',' Mo').replace('8.7','8,7'):size)+'</span>'
   if(key===selected)item.setAttribute('aria-current','true')
   if(key==='8k'&&!hevc)item.setAttribute('aria-disabled','true')
   else item.href=qualityURL(key)
@@ -1891,13 +2028,13 @@ if('IntersectionObserver' in window&&!still.matches){
 }
 }
 observeReveals()
-const resize=new ResizeObserver(()=>requestAnimationFrame(measure))
+const resize=window.ResizeObserver?new ResizeObserver(()=>requestAnimationFrame(measure)):{observe(){}}
 for(const el of [...blocks,$('header'),$('footer')])resize.observe(el)
 addEventListener('resize',measure,{passive:true})
 addEventListener('scroll',requestUpdate,{passive:true})
 addEventListener('pageshow',measure)
-still.addEventListener('change',measure)
-document.fonts.ready.then(measure)
+still.addEventListener('change',()=>{finishGuide();measure()})
+document.fonts?.ready.then(measure)
 measure();initSource()
 // Keep the visitor in the same film scene and on the same mobile project.
 $('.language').addEventListener('click',event=>{
