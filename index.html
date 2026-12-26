@@ -777,12 +777,86 @@ html:lang(fr) #projects .desc{font-variant-numeric:lining-nums}
  html:lang(fr) .contact .link{padding:10px;gap:8px}
 }
 @media(forced-colors:active){.language button[aria-pressed=true]{outline:2px solid Highlight}}
-</style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
+header .reach-link{display:grid;place-items:center;width:39px;height:39px;flex:none;background:#091424cf;color:#fff;border:1px solid #fae9ca66;border-radius:50%;margin-right:-12px}
+header .reach-link:is(:hover,:focus-visible,.on){color:#122037;background:#ffe1b7}
+header .reach-link svg{width:19px;height:19px}
+#capabilities,#connect{color:white;background:none}
+#capabilities>.wrap,#connect>.wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:var(--screen);padding:clamp(54px,7svh,95px) 0;text-align:center}
+#capabilities .kicker,#connect .kicker{justify-content:center;color:#ffe1b7;letter-spacing:.17em;margin-bottom:16px}
+#capabilities .kicker:after,#connect .kicker:after{content:"";width:28px;height:1px;background:currentColor}
+#capabilities .kicker:before,#connect .kicker:before{height:1px}
+#capabilities h2,#connect h2{font-size:clamp(48px,5vw,76px);letter-spacing:-.065em;text-shadow:var(--over-text);line-height:1.14}
+#capabilities h2 i,#connect h2 i{font-family:PF,serif;font-size:1.07em;letter-spacing:-.045em;font-weight:400;color:#ffe0b3;white-space:nowrap}
+.examples{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.6vw,25px);margin-top:clamp(30px,5svh,55px)}
+.example{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:clamp(20px,2vw,30px);background:linear-gradient(155deg,#17283be8,#070f1beb);border:1px solid #daebff50;border-radius:21px;box-shadow:0 12px 32px #01030b36;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.illustration{display:block;width:100%;height:clamp(94px,8vw,126px);margin:0 auto 23px;background:radial-gradient(ellipse at 50% 50%,#8cb4e00e 0%,transparent 72%)}
+.example h3{font-size:clamp(21px,1.68vw,26px);line-height:1.15;text-wrap:pretty}
+.example p{font-size:clamp(15px,1.12vw,17px);line-height:1.55;margin:13px 0 24px;color:#e0e8f3;text-wrap:pretty}
+.proof{border-top:1px solid #d8e7ff31;padding-top:17px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font-size:14px;font-weight:700;color:#ffddaa}
+.proof svg{flex:none;transition:transform .22s}
+.example:is(:hover,:focus-visible){border-color:#ffe0ab;box-shadow:0 13px 34px #01051280}
+.example:is(:hover,:focus-visible) .proof svg{transform:translate(2px,2px)}
+#projects .project:target{border-color:#ffdeb1;box-shadow:0 0 0 2px #ffe1b7,0 10px 20px #0005}
+#projects .project{scroll-margin-top:20px}
+#connect>.wrap{min-height:calc(var(--screen) - 94px);padding:78px 0 64px}
+.invitation{width:100%}
+#connect h2{font-size:clamp(60px,7.4vw,110px)}
+.invitation p{max-width:590px;line-height:1.55;font-size:clamp(18px,1.52vw,22px);text-wrap:balance;margin:24px auto 30px;text-shadow:var(--small-text);font-weight:500}
+.mail-group{position:relative;display:inline-flex;align-items:stretch;color:#152032;background:#ffe2b8;border-radius:16px;box-shadow:0 5px 22px #01061e5c;max-width:100%;font-weight:700;font-size:clamp(16px,1.34vw,20px)}
+.mail-address,.copy-email{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:12px 22px;border-radius:16px 0 0 16px}
+.copy-email{position:relative;padding:12px 18px;border-radius:0 16px 16px 0}
+.copy-email:before{content:'';position:absolute;left:0;top:24%;height:52%;width:1px;background:#1f243644}
+.mail-group svg{width:21px;height:21px;flex:none}
+.mail-address:hover,.copy-email:hover{background:#fff3d9}
+.copy-status{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);border-radius:8px;color:#fff;background:#061021;font-size:14px;font-weight:500;padding:6px 12px;white-space:nowrap}
+.copy-status:empty{display:none}
+.social-row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.social{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 15px;font-size:15px;font-weight:700;color:white;border:1px solid #d5e5ff52;background:#081424de;border-radius:13px;box-shadow:0 2px 9px #0206195e}
+.social .out{width:15px;height:15px;color:#d7e6f6}
+.social:hover,.social:focus-visible{border-color:#ffe2b8;color:#ffe2b8}
+@media(min-width:761px) and (max-width:1040px){header .reach-link{margin-right:-6px}header>.wrap{gap:11px}header nav{gap:11px} .example{padding:18px} .example h3{font-size:20px}.proof{font-size:13px}}
+@media(max-width:880px){
+ .examples{grid-template-columns:1fr;max-width:650px;gap:14px}
+ .example{display:grid;grid-template-columns:124px 1fr;column-gap:19px;align-items:center;padding:19px}
+ .example .illustration{grid-column:1;grid-row:1/4;margin:0;height:auto}
+ .example p,.proof,.example h3{grid-column:2}
+ .example p{margin:7px 0 12px}
+ .proof{padding-top:10px}
+}
+@media(max-width:760px){
+ header>.wrap{grid-template-columns:minmax(0,1fr) auto auto;column-gap:9px}
+ header .language{grid-column:3}header .reach-link{grid-row:1;grid-column:2;margin:0;width:36px;height:36px}
+ #capabilities>.wrap{padding:46px 0}
+ #capabilities h2,#connect h2{font-size:clamp(41px,9.3vw,62px)}
+ .invitation p{margin:19px auto 25px;font-size:17px}
+ .mail-address,.copy-email{min-height:54px;padding:10px 13px;gap:8px}
+ .mail-group{font-size:clamp(14px,3.75vw,17px)}
+ .social-row{gap:8px;margin-top:16px}.social{padding:9px 11px;gap:6px;font-size:14px}.social .out{display:none}
+ .social svg{width:17px;height:17px}
+}
+@media(max-width:570px){
+ #capabilities h2 i,#connect h2 i{display:block}
+ #connect h2{font-size:clamp(48px,13.8vw,73px)}
+ .example{display:flex;padding:21px;align-items:stretch;border-radius:17px}
+ .example .illustration{height:80px;margin-bottom:12px}
+ .example p{font-size:15px;line-height:1.5;margin-bottom:16px}
+ .proof{padding-top:13px}
+}
+@media(max-width:400px){.social-row{gap:6px}.social{font-size:13px;padding:8px;gap:4px}.mail-group svg{width:18px}.mail-address{padding-inline:11px}.copy-email{padding-inline:12px}}
+@media(max-width:359px){header .brand{font-size:16px;gap:6px}header>.wrap{column-gap:6px}.mail-address svg{display:none}.social{font-size:12px;padding:7px}.social svg{width:15px}}
+@media(prefers-reduced-motion:no-preference){.example.reveal:nth-child(2){transition-delay:75ms}.example.reveal:nth-child(3){transition-delay:150ms}}
+@media(prefers-reduced-motion:reduce){.proof svg{transition:none}}
+
+@media(min-width:571px){#capabilities h2 i{margin-left:.12em}#connect h2 i{margin-left:.055em}}
+@media(min-width:761px) and (max-width:1040px){header>.wrap{width:94%}header .brand{font-size:18px}}
+@media(min-width:881px) and (max-width:1200px){.example h3{min-height:2.3em}}
+@media(min-width:881px){html:lang(fr) .example h3{min-height:2.3em}}
+</style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><video id="film" muted playsinline preload="auto" poster="media/first.jpg" aria-hidden="true" disablepictureinpicture></video>
 <div class="strip"><span id="watch"></span><span id="explore"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></div></div>
-<main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
-<footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
+<main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div></section><section id="capabilities" aria-labelledby="can-title"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
+<section id="connect" aria-labelledby="reach-title"><div class="wrap"></div></section><footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
 <noscript>Enable JavaScript to view this interactive portfolio. <span lang="fr">Activez JavaScript pour consulter ce portfolio interactif.</span></noscript>
 <script src="movie.js"></script><script src="content.js?v=portfolio-8"></script>
 <script>
@@ -981,6 +1055,66 @@ function timeline(type){
  const body=list.map(j=>roleCard(j,type)).join('')
  return heading(s,`<div class="summary"><span><b>${list.length}</b> ${E(list.length===1?s.singular:s.plural)}</span><span title="${E(d.monthHint)}">${formatExperience(months)}</span></div>`)+`<div class="positions">${body}</div>`
 }
+const lineArt=(n)=>{
+ const pts=(a,fill)=>a.map(([x,y,r=3])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>').join('')
+ const gold='#ffce89',blue='#95ccff'
+ const pics=[
+ `<g fill="#0e2138" stroke="${blue}" stroke-width="1.6"><rect x="63" y="18" width="50" height="61" rx="6" opacity=".45"/><rect x="54" y="25" width="50" height="61" rx="6" opacity=".72"/><rect x="45" y="32" width="50" height="61" rx="6"/><path d="M55 45h29M55 55h23M55 65h26M55 75h14"/></g><path d="M102 48C136 48 136 28 166 28M104 60h64M102 72c34 0 34 20 64 20" stroke="${blue}" stroke-dasharray="3 4"/>${pts([[122,43],[138,60],[122,77]],blue)}<g stroke="${gold}" stroke-width="2.4"><circle cx="182" cy="50" r="28" fill="#1d2733"/><path d="M202 70l25 25" stroke-width="6"/><path d="M169 50l9 9 17-19"/></g>`,
+ `<g stroke="${blue}" stroke-width="1.9"><path d="M70 72H54l-16 13V31q0-12 12-12h85q12 0 12 12v32q0 9-10 9Z" fill="#13283e"/><path d="M54 35h75M54 47h45M54 59h28"/></g><path d="M124 42h82q11 0 11 11v48l-17-12h-76q-12 0-12-12V54Q112 42 124 42Z" fill="#222835" stroke="${gold}" stroke-width="2"/><g fill="${gold}">${[139,164,189].map(x=>'<path transform="translate('+x+' 65)" d="M0-10 3-3 10-3 5 2 6 10 0 6-6 10-5 2-10-3-3-3Z"/>').join('')}</g><path d="M180 27q25-17 51 5m-1-13 1 13-13 1M85 90Q60 107 35 94m11-4-11 4 3 12" stroke="${gold}" stroke-width="1.6"/>`,
+ `<g stroke="#93b4d9" stroke-width="1.3"><path d="M38 14v84h201" opacity=".7"/><path d="M45 35h184M45 56h184M45 77h184" stroke-dasharray="3 6" opacity=".44"/></g><path d="M57 92C88 90 92 61 130 57S176 18 219 14" stroke="#ffefca" stroke-width="1.7"/>${pts([[64,70],[69,48],[79,60,4],[84,36],[97,49],[108,26,4],[115,41],[124,19],[143,31],[148,16],[161,24],[59,31],[89,20],[132,37]],blue)}${pts([[119,80],[141,73,4],[153,84],[159,64],[169,74],[184,55,4],[189,84],[201,72,4],[206,46],[221,65],[229,40],[170,47],[214,86],[201,58]],gold)}`
+ ]
+ return '<svg class="illustration" viewBox="0 0 270 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+pics[n]+'</svg>'
+}
+const envelope=icon('<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>')
+function renderNewSections(){
+ const copy=fr?{
+  kicker:'Expertise',title:'Ce que je peux faire',end:'pour vous',
+  cards:[
+   ['Recherche documentaire','Je conçois des outils qui répondent à vos questions sur les politiques internes tout en isolant les données de chaque client.','Système RAG multiclient'],
+   ['Agents conversationnels','J’utilise les préférences humaines pour entraîner un agent, puis je compare ses réponses à celles d’un modèle de référence.','Agent entraîné par RLHF'],
+   ['Analyse des avis clients','Je classe les avis par sentiment pour vous aider à repérer ce qui plaît à vos clients et ce qui les déçoit.','Avis de l’Amazon Appstore']
+  ],
+  invite:'Contact',hello:'Gardons le',last:'contact',line:'Vous recrutez en IA ou vous travaillez sur un moteur de recherche ? J’aimerais en savoir plus sur votre projet.',
+  copy:'Copier le courriel',done:'Adresse copiée',failed:'Sélectionnez l’adresse pour la copier.',mail:'Écrire à Kelvin',jump:'Voir le projet',tel:'Téléphone'
+ }:{
+  kicker:'Capabilities',title:'What I can do',end:'for you',
+  cards:[
+   ['Search private documents','I build search tools that answer policy questions while keeping each client’s data separate.','Multi-tenant RAG'],
+   ['Improve chatbot replies','I train chatbots with human feedback and test how often people prefer the new replies.','RLHF chatbot'],
+   ['Analyze product reviews','I sort reviews by sentiment so you can spot what customers like and what frustrates them.','Amazon Appstore reviews']
+  ],
+  invite:'Contact',hello:'Feel free to',last:'connect',line:'Hiring for an AI team or working on a search problem? I’d love to hear what you’re building.',
+  copy:'Copy email address',done:'Email copied',failed:'Select the address to copy it.',mail:'Email Kelvin',jump:'View project',tel:'Phone'
+ }
+ const ids=[0,2,4]
+ const down=path('M5 5l14 14M6 19h13V6')
+ $('#capabilities .wrap').innerHTML=`<div class="new-heading"><div class="kicker">${copy.kicker}</div><h2 id="can-title">${copy.title} <i>${copy.end}</i></h2></div><div class="examples">${copy.cards.map(([name,body,label],i)=>`<a class="example" href="#example-${ids[i]}" aria-label="${name}. ${body} ${copy.jump} — ${label}">${lineArt(i)}<h3>${name}</h3><p>${body}</p><span class="proof">${label}${down}</span></a>`).join('')}</div>`
+ const email=cfg.contact.Gmail.link
+ const q=cfg.contact
+ const socials=[[q.LinkedIn,linkedin,'LinkedIn','web'],[q.GitHub,github,'GitHub','web'],[q.Phone,phone,copy.tel,'tel']]
+ $('#connect .wrap').innerHTML=`<div class="invitation"><div class="kicker">${copy.invite}</div><h2 id="reach-title">${copy.hello} <i>${copy.last}</i></h2><p>${copy.line}</p><div class="mail-group">${anchor(email,copy.mail+' · '+email,'mail-address',envelope+'<span>'+E(email)+'</span>','email')}<button class="copy-email" type="button" title="${copy.copy}" aria-label="${copy.copy}">${icon('<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V5a2 2 0 0 1 2-2h10v2"/>')}</button><span role="status" class="copy-status"></span></div><div class="social-row">${socials.map(([f,ic,name,kind])=>anchor(f.link,kind==='tel'?name+' '+f.link:name,'social',ic+name+(kind==='tel'?'':arrow),kind)).join('')}</div></div>`
+ $('.reach-link').innerHTML=envelope
+ $('.reach-link').title=copy.invite
+ $('.reach-link').setAttribute('aria-label',copy.invite)
+ const status=$('.copy-status')
+ let timeout
+ $('.copy-email').onclick=async()=>{
+  let success=false
+  try{await navigator.clipboard.writeText(email);success=true}catch{
+    const tmp=document.createElement('textarea')
+    tmp.value=email;tmp.style.cssText='position:fixed;top:0;left:0;opacity:0'
+    document.body.append(tmp);tmp.select()
+    try{success=document.execCommand('copy')}catch{}
+    tmp.remove()
+    $('.copy-email').focus({preventScroll:true})
+  }
+  status.textContent=success?copy.done:copy.failed
+  if(!success){const range=document.createRange();range.selectNodeContents($('.mail-address span'));window.getSelection().removeAllRanges();window.getSelection().addRange(range)}
+  clearTimeout(timeout);timeout=setTimeout(()=>status.textContent='',2400)
+ }
+ all('.project').forEach((node,i)=>node.id='example-'+i)
+}
+
 function render(){
  document.title=g.pageTitle
  const brand=$('.brand')
@@ -1003,6 +1137,7 @@ function render(){
  $('#projects .wrap').innerHTML=heading(projects)+'<div class="projects">'+projects.items.map((p,i)=>anchor(p.link,p.name+' · '+p.tools+' · GitHub','project',artwork(artURL(p.image)||(p.name===['Index','Pulse'][i]?mockSVG(i):fallback({name:p.name,i:6})),E(p.imageAlt||p.name))+`<div class="prose"><p class="desc">${E(p.description)}</p><ul class="tools">${(p.tools||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>'<li>'+E(t)+'</li>').join('')}</ul><div class="labels"><span class="btn">${github} ${E(projects.linkLabel)} ${arrow}</span></div></div>`)).join('')+'</div>'
  $('#skills .wrap').innerHTML=heading(skills)+'<div id="skills-grid"></div>'
  skillsGrid($('#skills-grid'),skills.items)
+ renderNewSections()
  $('footer .wrap').innerHTML='<span class="meta">'+E(g.footer)+'</span><a href="#home">'+E(g.back)+'</a>'
  $('#watch').textContent=g.film
  $('#explore').textContent=g.scroll
@@ -1061,8 +1196,8 @@ projectNavigation()
 
 // A single silent video. The same scroll position selects the same source frame in either direction.
 const movie=$('#film'), root=document.documentElement
-const sceneStart=[0,108,252,336,420,516],still=matchMedia('(prefers-reduced-motion:reduce)')
-const blocks=keys.map(k=>$('#'+k))
+const sceneStart=[0,67,108,252,336,420,486,516],still=matchMedia('(prefers-reduced-motion:reduce)')
+const blocks=['about','capabilities','work','lead','projects','skills','connect'].map(k=>$('#'+k))
 let pendingFrame=0,active=-1,seeking=false,scheduled=false,coords=[],extent=1,bar=0
 const clamp=v=>Math.max(0,Math.min(1,v))
 function seek(){
@@ -1114,7 +1249,7 @@ function update(){
  content.style.setProperty('--passed',y+'px')
  strip.classList.toggle('away',y>Math.min(70,innerHeight*.07))
  let i=0
- while(i<keys.length-1 && y>=coords[i+1])i++
+ while(i<blocks.length-1 && y>=coords[i+1])i++
  const frac=clamp((y-coords[i])/Math.max(1,coords[i+1]-coords[i]))
  const n=sceneStart[i]+Math.round((sceneStart[i+1]-sceneStart[i]-1)*frac)
  if(n!==pendingFrame){
@@ -1124,14 +1259,15 @@ function update(){
  }
  if(i!==active){
   active=i
-  all('nav a').forEach((a,k)=>{a.classList.toggle('on',i===k);if(i===k)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
+  const navIndex=[0,0,1,2,3,4,5][i]
+  all('nav a,.reach-link').forEach((a,k)=>{a.classList.toggle('on',navIndex===k);if(navIndex===k)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
  }
 }
 function requestUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
 let visible
 function observeReveals(changed=false){
  visible?.disconnect()
- const revealElements=all('#about .wrap>*,.heading,.position,.project,.region,footer .wrap')
+ const revealElements=all('#about .wrap>*,.heading,.position,.project,.region,.new-heading,.example,.invitation,footer .wrap')
 if('IntersectionObserver' in window&&!still.matches){
  visible=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
