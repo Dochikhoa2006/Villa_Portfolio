@@ -787,15 +787,31 @@ header .reach-link svg{width:19px;height:19px}
 #capabilities .kicker:before,#connect .kicker:before{height:1px}
 #capabilities h2,#connect h2{font-size:clamp(48px,5vw,76px);letter-spacing:-.065em;text-shadow:var(--over-text);line-height:1.14}
 #capabilities h2 i,#connect h2 i{font-family:PF,serif;font-size:1.07em;letter-spacing:-.045em;font-weight:400;color:#ffe0b3;white-space:nowrap}
-.examples{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(15px,1.6vw,25px);margin-top:clamp(30px,5svh,55px)}
-.example{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:clamp(20px,2vw,30px);background:linear-gradient(155deg,#17283be8,#070f1beb);border:1px solid #daebff50;border-radius:21px;box-shadow:0 12px 32px #01030b36;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.illustration{display:block;width:100%;height:clamp(94px,8vw,126px);margin:0 auto 23px;background:radial-gradient(ellipse at 50% 50%,#8cb4e00e 0%,transparent 72%)}
-.example h3{font-size:clamp(21px,1.68vw,26px);line-height:1.15;text-wrap:pretty}
-.example p{font-size:clamp(15px,1.12vw,17px);line-height:1.55;margin:13px 0 24px;color:#e0e8f3;text-wrap:pretty}
-.proof{border-top:1px solid #d8e7ff31;padding-top:17px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font-size:14px;font-weight:700;color:#ffddaa}
-.proof svg{flex:none;transition:transform .22s}
-.example:is(:hover,:focus-visible){border-color:#ffe0ab;box-shadow:0 13px 34px #01051280}
+#capabilities>.wrap{padding-block:clamp(36px,5svh,68px);width:min(92%,1200px);max-width:none}
+#capabilities h2{font-size:clamp(42px,4.5vw,68px)}
+.examples{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.4vw,22px);margin-top:clamp(24px,4svh,42px)}
+.example{display:flex;flex-direction:column;text-align:left;padding:clamp(17px,1.65vw,25px);background:linear-gradient(150deg,#16283bef,#080f1df0);border:1px solid #daebff50;border-radius:18px;box-shadow:0 10px 30px #01030b38;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.example h3{display:flex;align-items:center;gap:13px;font-size:clamp(19px,1.52vw,23px);line-height:1.16;letter-spacing:-.035em;text-wrap:balance}
+.benefit-art{flex:none;width:clamp(32px,2.8vw,42px);height:auto}
+.example p{font-size:clamp(15px,1.13vw,17px);line-height:1.45;margin:13px 0 17px;color:#e7eef7;text-wrap:pretty}
+.example strong{color:#ffe0ac}
+.proof{border-top:1px solid #d8e7ff31;padding-top:12px;margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:14px;font-weight:700;color:#ffddaa}
+.proof svg{width:18px;flex:none;transition:transform .2s}
+.example:is(:hover,:focus-visible){border-color:#ffe0ab;box-shadow:0 12px 30px #01051280}
 .example:is(:hover,:focus-visible) .proof svg{transform:translate(2px,2px)}
+.position:target{outline:2px solid #ffdeb1;outline-offset:2px}
+@media(max-width:1000px){.examples{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ #capabilities>.wrap{width:89%}
+ #capabilities h2{font-size:clamp(34px,8.9vw,44px)}
+ .examples{grid-template-columns:1fr;gap:12px}
+ .example{padding:16px 18px}
+ .example h3{font-size:20px;gap:11px}
+ .example p{margin:8px 0 11px}
+ .proof{font-size:13px;padding-top:9px}
+}
+@media(prefers-reduced-motion:no-preference){.example.reveal:nth-child(3n+2){transition-delay:55ms}.example.reveal:nth-child(3n+3){transition-delay:110ms}}
+@media(prefers-reduced-motion:reduce){.proof svg{transition:none}}
 #projects .project:target{border-color:#ffdeb1;box-shadow:0 0 0 2px #ffe1b7,0 10px 20px #0005}
 #projects .project{scroll-margin-top:20px}
 #connect>.wrap{min-height:calc(var(--screen) - 94px);padding:78px 0 64px}
@@ -814,15 +830,7 @@ header .reach-link svg{width:19px;height:19px}
 .social{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:10px 15px;font-size:15px;font-weight:700;color:white;border:1px solid #d5e5ff52;background:#081424de;border-radius:13px;box-shadow:0 2px 9px #0206195e}
 .social .out{width:15px;height:15px;color:#d7e6f6}
 .social:hover,.social:focus-visible{border-color:#ffe2b8;color:#ffe2b8}
-@media(min-width:761px) and (max-width:1040px){header .reach-link{margin-right:-6px}header>.wrap{gap:11px}header nav{gap:11px} .example{padding:18px} .example h3{font-size:20px}.proof{font-size:13px}}
-@media(max-width:880px){
- .examples{grid-template-columns:1fr;max-width:650px;gap:14px}
- .example{display:grid;grid-template-columns:124px 1fr;column-gap:19px;align-items:center;padding:19px}
- .example .illustration{grid-column:1;grid-row:1/4;margin:0;height:auto}
- .example p,.proof,.example h3{grid-column:2}
- .example p{margin:7px 0 12px}
- .proof{padding-top:10px}
-}
+@media(min-width:761px) and (max-width:1040px){header .reach-link{margin-right:-6px}header>.wrap{gap:11px}header nav{gap:11px}}
 @media(max-width:760px){
  header>.wrap{grid-template-columns:minmax(0,1fr) auto auto;column-gap:9px}
  header .language{grid-column:3}header .reach-link{grid-row:1;grid-column:2;margin:0;width:36px;height:36px}
@@ -837,20 +845,41 @@ header .reach-link svg{width:19px;height:19px}
 @media(max-width:570px){
  #capabilities h2 i,#connect h2 i{display:block}
  #connect h2{font-size:clamp(48px,13.8vw,73px)}
- .example{display:flex;padding:21px;align-items:stretch;border-radius:17px}
- .example .illustration{height:80px;margin-bottom:12px}
- .example p{font-size:15px;line-height:1.5;margin-bottom:16px}
- .proof{padding-top:13px}
 }
 @media(max-width:400px){.social-row{gap:6px}.social{font-size:13px;padding:8px;gap:4px}.mail-group svg{width:18px}.mail-address{padding-inline:11px}.copy-email{padding-inline:12px}}
 @media(max-width:359px){header .brand{font-size:16px;gap:6px}header>.wrap{column-gap:6px}.mail-address svg{display:none}.social{font-size:12px;padding:7px}.social svg{width:15px}}
-@media(prefers-reduced-motion:no-preference){.example.reveal:nth-child(2){transition-delay:75ms}.example.reveal:nth-child(3){transition-delay:150ms}}
-@media(prefers-reduced-motion:reduce){.proof svg{transition:none}}
 
 @media(min-width:571px){#capabilities h2 i{margin-left:.12em}#connect h2 i{margin-left:.055em}}
 @media(min-width:761px) and (max-width:1040px){header>.wrap{width:94%}header .brand{font-size:18px}}
-@media(min-width:881px) and (max-width:1200px){.example h3{min-height:2.3em}}
-@media(min-width:881px){html:lang(fr) .example h3{min-height:2.3em}}
+/* Keep the labels legible across light and dark scenes. */
+#home main>section .kicker{
+ width:fit-content;max-width:100%;display:flex;align-items:center;gap:11px;
+ padding:4px 17px 4px 4px;margin:0 auto 17px;
+ border-radius:999px;border:1px solid #ffe2b88a;
+ background:#0b1626;color:#fff;box-shadow:0 3px 12px #02081463;
+ font:700 clamp(14px,1.08vw,17px)/1.25 DM,Arial,sans-serif;
+ letter-spacing:.085em;white-space:normal;text-shadow:none;text-transform:uppercase
+}
+#home main>section .kicker::before,#home main>section .kicker::after{content:none}
+#home main>section .kicker b{
+ display:grid;place-items:center;min-width:2.4em;min-height:1.95em;
+ background:#ffdcaa;color:#101c2d;border-radius:999px;
+ font-size:1.06em;font-variant-numeric:tabular-nums;letter-spacing:.02em
+}
+#home #work .kicker,#home #lead .kicker{margin-left:0}
+#about .intro{max-width:730px;line-height:1.5;font-size:clamp(17px,1.46vw,21px)}
+#about .intro+.intro{margin-top:.74em}
+#about>.wrap>.portrait{margin-bottom:10px;max-height:18svh}
+#connect .invitation p{max-width:730px}
+#connect .invitation p span{display:block;text-wrap:balance}
+#connect .invitation p span+span{margin-top:.25em}
+@media(max-width:760px){
+ #home main>section .kicker{gap:9px;font-size:13px;letter-spacing:.07em;padding-right:14px;margin-bottom:14px}
+ #about .intro{max-width:500px;font-size:17px}
+ #about>.wrap>.portrait{max-height:14svh}
+ #connect .invitation p span+span{margin-top:.65em}
+}
+@media(prefers-contrast:more){#home main>section .kicker{border-color:#fff;background:#000}}
 </style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><video id="film" muted playsinline preload="auto" poster="media/first.jpg" aria-hidden="true" disablepictureinpicture></video>
@@ -858,7 +887,7 @@ header .reach-link svg{width:19px;height:19px}
 <main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div></section><section id="capabilities" aria-labelledby="can-title"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
 <section id="connect" aria-labelledby="reach-title"><div class="wrap"></div></section><footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
 <noscript>Enable JavaScript to view this interactive portfolio. <span lang="fr">Activez JavaScript pour consulter ce portfolio interactif.</span></noscript>
-<script src="movie.js"></script><script src="content.js?v=portfolio-8"></script>
+<script src="movie.js"></script><script src="content.js?v=kelvin-six-1"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
 const icon=(d,fill='none',stroke='currentColor')=>`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="${fill}" stroke="${stroke}" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${d}</svg>`
@@ -969,27 +998,27 @@ function frenchVersion(base){
  const groups=['Langages','IA et apprentissage automatique','Développement côté serveur','Infonuagique et DevOps','Systèmes d’apprentissage automatique']
  return {...base,
   general:{...base.general,pageTitle:'Je suis Kelvin.',back:'Haut de page ↑',scroll:'Faites défiler pour explorer',film:'Visite du portfolio',missing:'Ce lien n’est pas encore disponible.'},
-  about:{...base.about,nav:'Profil',kicker:'01   À propos de moi',greeting:'Je suis',before:'Je conçois des',emphasis:'moteurs de recherche alimentés par l’IA',after:'qui gardent le fil de vos questions. J’étudie à l’Université Concordia et j’ai contribué à la création d’un assistant CRM chez FPT Software.',artAlt:'Courbe de Gauss dorée traversée par un réseau de points bleu saphir et ivoire.'},
+  about:{...base.about,nav:'Profil',kicker:'À propos de moi',greeting:'Je suis',before:'Salut ! J’étudie à',emphasis:'l’Université Concordia',after:'à Montréal. J’aime résoudre des problèmes à plusieurs. J’ai aidé des camarades en programmation et participé à la création d’un assistant CRM chez FPT Software.',aside:'Je voulais faire un portfolio tout simple. Bref, bienvenue dans la villa !',artAlt:'Courbe de Gauss dorée traversée par un réseau de points bleu saphir et ivoire.'},
   contact:{...base.contact,Gmail:{...base.contact.Gmail,label:'Courriel'},Phone:{...base.contact.Phone,label:'Téléphone'}},
-  work:{...base.work,nav:'Stages',kicker:'02   Parcours',heading:'Expérience professionnelle',singular:'stage',plural:'stages',items:jobs(base.work.items,[
+  work:{...base.work,nav:'Stages',kicker:'Parcours',heading:'Expérience professionnelle',singular:'stage',plural:'stages',items:jobs(base.work.items,[
    ['Stagiaire en génie logiciel','Stage prévu pour l’hiver 2027'],
    ['Stagiaire en génie logiciel','Collaboration avec des doctorants sous la direction du professeur Emad Shihab'],
    ['Stagiaire en intelligence artificielle','Assistant CRM multiagent et automatisation des processus'],
    ['Stagiaire en génie logiciel','Système de recommandation de films']
   ])},
-  lead:{...base.lead,nav:'Engagement',kicker:'03   Communauté',heading:'Leadership et engagement',singular:'engagement',plural:'engagements',items:jobs(base.lead.items,[
+  lead:{...base.lead,nav:'Engagement',kicker:'Communauté',heading:'Leadership et engagement',singular:'engagement',plural:'engagements',items:jobs(base.lead.items,[
    ['Bénévole aux événements','Gestion de la logistique et des inscriptions aux événements'],
    ['Tuteur auprès des pairs','Accompagnement en programmation, en mathématiques et en résolution de problèmes'],
    ['Bénévole aux portes ouvertes','Accueil et orientation des visiteurs et gestion des inscriptions aux portes ouvertes'],
    ['Formateur communautaire','Participation à des activités de nettoyage organisées par des étudiants']
   ])},
-  projects:{...base.projects,nav:'Projets',kicker:'04   Réalisations',heading:'Projets',linkLabel:'Voir sur GitHub',items:base.projects.items.map((item,i)=>{
+  projects:{...base.projects,nav:'Projets',kicker:'Réalisations',heading:'Projets',linkLabel:'Voir sur GitHub',items:base.projects.items.map((item,i)=>{
    if(!projects[i])return item
    const [name,description]=projects[i]
    const tools=item.tools.replace('RoBERTa reward model','Modèle de récompense RoBERTa').replace('Softmax Regression','Régression softmax')
    return {...item,name,description,tools,imageAlt:name}
   })},
-  skills:{...base.skills,nav:'Compétences',kicker:'05   Outils',heading:'Compétences techniques',items:base.skills.items.map((s,i)=>({...s,name:groups[i]||s.name}))},
+  skills:{...base.skills,nav:'Compétences',kicker:'Outils',heading:'Compétences techniques',items:base.skills.items.map((s,i)=>({...s,name:groups[i]||s.name}))},
   details:{...base.details,month:'mois',months:'mois',ofExperience:'d’expérience',monthHint:'Chaque mois compte une seule fois, jusqu’au mois en cours inclus.',present:'aujourd’hui'}
  }
 }
@@ -1055,44 +1084,51 @@ function timeline(type){
  const body=list.map(j=>roleCard(j,type)).join('')
  return heading(s,`<div class="summary"><span><b>${list.length}</b> ${E(list.length===1?s.singular:s.plural)}</span><span title="${E(d.monthHint)}">${formatExperience(months)}</span></div>`)+`<div class="positions">${body}</div>`
 }
-const lineArt=(n)=>{
- const pts=(a,fill)=>a.map(([x,y,r=3])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>').join('')
- const gold='#ffce89',blue='#95ccff'
- const pics=[
- `<g fill="#0e2138" stroke="${blue}" stroke-width="1.6"><rect x="63" y="18" width="50" height="61" rx="6" opacity=".45"/><rect x="54" y="25" width="50" height="61" rx="6" opacity=".72"/><rect x="45" y="32" width="50" height="61" rx="6"/><path d="M55 45h29M55 55h23M55 65h26M55 75h14"/></g><path d="M102 48C136 48 136 28 166 28M104 60h64M102 72c34 0 34 20 64 20" stroke="${blue}" stroke-dasharray="3 4"/>${pts([[122,43],[138,60],[122,77]],blue)}<g stroke="${gold}" stroke-width="2.4"><circle cx="182" cy="50" r="28" fill="#1d2733"/><path d="M202 70l25 25" stroke-width="6"/><path d="M169 50l9 9 17-19"/></g>`,
- `<g stroke="${blue}" stroke-width="1.9"><path d="M70 72H54l-16 13V31q0-12 12-12h85q12 0 12 12v32q0 9-10 9Z" fill="#13283e"/><path d="M54 35h75M54 47h45M54 59h28"/></g><path d="M124 42h82q11 0 11 11v48l-17-12h-76q-12 0-12-12V54Q112 42 124 42Z" fill="#222835" stroke="${gold}" stroke-width="2"/><g fill="${gold}">${[139,164,189].map(x=>'<path transform="translate('+x+' 65)" d="M0-10 3-3 10-3 5 2 6 10 0 6-6 10-5 2-10-3-3-3Z"/>').join('')}</g><path d="M180 27q25-17 51 5m-1-13 1 13-13 1M85 90Q60 107 35 94m11-4-11 4 3 12" stroke="${gold}" stroke-width="1.6"/>`,
- `<g stroke="#93b4d9" stroke-width="1.3"><path d="M38 14v84h201" opacity=".7"/><path d="M45 35h184M45 56h184M45 77h184" stroke-dasharray="3 6" opacity=".44"/></g><path d="M57 92C88 90 92 61 130 57S176 18 219 14" stroke="#ffefca" stroke-width="1.7"/>${pts([[64,70],[69,48],[79,60,4],[84,36],[97,49],[108,26,4],[115,41],[124,19],[143,31],[148,16],[161,24],[59,31],[89,20],[132,37]],blue)}${pts([[119,80],[141,73,4],[153,84],[159,64],[169,74],[184,55,4],[189,84],[201,72,4],[206,46],[221,65],[229,40],[170,47],[214,86],[201,58]],gold)}`
+const lineArt=i=>{
+ const icons=[
+  '<g stroke="#99ccff"><rect x="3" y="5" width="25" height="19" rx="4"/><circle cx="11" cy="13" r="3"/><path d="M6 20q5-7 10 0M19 11h5m-5 5h4M15 24v8h11"/></g><path d="M23 29l3 3-3 3"/><rect x="29" y="25" width="16" height="15" rx="4"/><path d="m33 32 3 3 5-6"/>',
+  '<path stroke="#99ccff" d="M21 41H9q-3 0-3-3V10q0-3 3-3h19l6 6v6m-21-3h12m-12 6h7m-7 6h5"/><circle cx="31" cy="29" r="9"/><path d="m38 36 6 6m-17-13 3 3 5-6"/>',
+  '<path stroke="#99ccff" d="M17 32H9l-5 5V10q0-3 4-3h25q4 0 4 4v6m-26-2h18m-18 6h5"/><path d="M25 21h16q3 0 3 4v18l-6-5H25q-4 0-4-4v-9q0-4 4-4Z"/><path d="m28 29 3 3 6-6"/>',
+  '<g stroke="#99ccff"><rect x="3" y="5" width="27" height="20" rx="5"/><path d="M9 12h14M9 18h8M8 30v6h6"/></g><rect x="19" y="23" width="26" height="19" rx="5"/><path d="M25 30h13m-13 6h8M40 18v-6h-5"/>',
+  '<path stroke="#99ccff" d="M5 6v35h38M12 34v-6m9 6V21m9 13v-8m9 8V16"/><path d="m11 21 10-9 9 5L42 5M34 5h8v8"/>',
+  '<g stroke="#99ccff"><path d="M4 8q11-3 20 3 8-6 20-3v30q-10-3-20 3-10-6-20-3Zm20 3v30"/></g><path d="m15 17-6 6 6 6m18-12 6 6-6 6"/>'
  ]
- return '<svg class="illustration" viewBox="0 0 270 116" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+pics[n]+'</svg>'
+ return '<svg class="benefit-art" width="39" height="39" viewBox="0 0 48 48" fill="none" stroke="#ffcf92" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[i]+'</svg>'
 }
 const envelope=icon('<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>')
 function renderNewSections(){
  const copy=fr?{
-  kicker:'Expertise',title:'Ce que je peux faire',end:'pour vous',
+  kicker:'Expertise',title:'Ce que j’apporte',end:'à votre équipe',
   cards:[
-   ['Recherche documentaire','Je conçois des outils qui répondent à vos questions sur les politiques internes tout en isolant les données de chaque client.','Système RAG multiclient'],
-   ['Agents conversationnels','J’utilise les préférences humaines pour entraîner un agent, puis je compare ses réponses à celles d’un modèle de référence.','Agent entraîné par RLHF'],
-   ['Analyse des avis clients','Je classe les avis par sentiment pour vous aider à repérer ce qui plaît à vos clients et ce qui les déçoit.','Avis de l’Amazon Appstore']
+   ['Automatiser les tâches CRM','Chez FPT Software, j’ai contribué à un assistant CRM multiagent.','FPT Software'],
+   ['Protéger les données clients','Mon moteur de recherche isole les documents de chaque client.','RAG multiclient'],
+   ['Améliorer les réponses de l’IA','Mon agent a battu le modèle de référence dans environ <strong>91 %</strong> des comparaisons.','Agent entraîné par RLHF'],
+   ['Repérer les doublons','Mon modèle repère les questions équivalentes formulées différemment.','Quora · plus de 404 000 paires'],
+   ['Analyser les avis clients','Mon modèle a classé les avis en cinq catégories avec <strong>83,1 %</strong> de réussite.','Amazon Appstore'],
+   ['Expliquer les concepts','J’ai guidé mes pairs en programmation et en maths, étape par étape.','Tutorat · Google Developer Groups']
   ],
-  invite:'Contact',hello:'Gardons le',last:'contact',line:'Vous recrutez en IA ou vous travaillez sur un moteur de recherche ? J’aimerais en savoir plus sur votre projet.',
+  invite:'Contact',hello:'Gardons le',last:'contact',line:'Vous recrutez en développement logiciel ou en IA ?',collab:'Envie de travailler ensemble sur un projet ? Parlons-en !',
   copy:'Copier le courriel',done:'Adresse copiée',failed:'Sélectionnez l’adresse pour la copier.',mail:'Écrire à Kelvin',jump:'Voir le projet',tel:'Téléphone'
  }:{
-  kicker:'Capabilities',title:'What I can do',end:'for you',
+  kicker:'Capabilities',title:'What I bring to',end:'your team',
   cards:[
-   ['Search private documents','I build search tools that answer policy questions while keeping each client’s data separate.','Multi-tenant RAG'],
-   ['Improve chatbot replies','I train chatbots with human feedback and test how often people prefer the new replies.','RLHF chatbot'],
-   ['Analyze product reviews','I sort reviews by sentiment so you can spot what customers like and what frustrates them.','Amazon Appstore reviews']
+   ['Automate CRM tasks','At FPT Software, I helped build a multi-agent assistant for CRM workflows.','FPT Software'],
+   ['Keep client data separate','I built a policy search tool that isolates each client’s documents.','Multi-tenant RAG'],
+   ['Improve chatbot replies','My chatbot beat the baseline in about <strong>91%</strong> of response comparisons.','RLHF chatbot'],
+   ['Spot repeat questions','My model detects when people ask the same question in different words.','Quora · 404K+ question pairs'],
+   ['Analyze customer feedback','I classified reviews into five sentiment categories with <strong>83.1% accuracy</strong>.','Amazon Appstore'],
+   ['Explain technical ideas','I coached peers through programming and math problems step by step.','Peer tutor · Google Developer Groups']
   ],
-  invite:'Contact',hello:'Feel free to',last:'connect',line:'Hiring for an AI team or working on a search problem? I’d love to hear what you’re building.',
+  invite:'Contact',hello:'Feel free to',last:'connect',line:'Hiring for a software development or AI team?',collab:'Want to build a project together? Let’s talk!',
   copy:'Copy email address',done:'Email copied',failed:'Select the address to copy it.',mail:'Email Kelvin',jump:'View project',tel:'Phone'
  }
- const ids=[0,2,4]
+ const ids=['work-role-2','example-0','example-2','example-3','example-4','lead-role-1']
  const down=path('M5 5l14 14M6 19h13V6')
- $('#capabilities .wrap').innerHTML=`<div class="new-heading"><div class="kicker">${copy.kicker}</div><h2 id="can-title">${copy.title} <i>${copy.end}</i></h2></div><div class="examples">${copy.cards.map(([name,body,label],i)=>`<a class="example" href="#example-${ids[i]}" aria-label="${name}. ${body} ${copy.jump} — ${label}">${lineArt(i)}<h3>${name}</h3><p>${body}</p><span class="proof">${label}${down}</span></a>`).join('')}</div>`
+ $('#capabilities .wrap').innerHTML=`<div class="new-heading"><div class="kicker">${copy.kicker}</div><h2 id="can-title">${copy.title} <i>${copy.end}</i></h2></div><div class="examples">${copy.cards.map(([name,body,label],i)=>`<a class="example" href="#${ids[i]}"><h3>${lineArt(i)}${name}</h3><p>${body}</p><span class="proof">${label}${i===0?path('M5 19 19 5M6 5h13v13'):down}</span></a>`).join('')}</div>`
  const email=cfg.contact.Gmail.link
  const q=cfg.contact
  const socials=[[q.LinkedIn,linkedin,'LinkedIn','web'],[q.GitHub,github,'GitHub','web'],[q.Phone,phone,copy.tel,'tel']]
- $('#connect .wrap').innerHTML=`<div class="invitation"><div class="kicker">${copy.invite}</div><h2 id="reach-title">${copy.hello} <i>${copy.last}</i></h2><p>${copy.line}</p><div class="mail-group">${anchor(email,copy.mail+' · '+email,'mail-address',envelope+'<span>'+E(email)+'</span>','email')}<button class="copy-email" type="button" title="${copy.copy}" aria-label="${copy.copy}">${icon('<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V5a2 2 0 0 1 2-2h10v2"/>')}</button><span role="status" class="copy-status"></span></div><div class="social-row">${socials.map(([f,ic,name,kind])=>anchor(f.link,kind==='tel'?name+' '+f.link:name,'social',ic+name+(kind==='tel'?'':arrow),kind)).join('')}</div></div>`
+ $('#connect .wrap').innerHTML=`<div class="invitation"><div class="kicker">${copy.invite}</div><h2 id="reach-title">${copy.hello} <i>${copy.last}</i></h2><p><span>${E(copy.line)}</span><span>${E(copy.collab)}</span></p><div class="mail-group">${anchor(email,copy.mail+' · '+email,'mail-address',envelope+'<span>'+E(email)+'</span>','email')}<button class="copy-email" type="button" title="${copy.copy}" aria-label="${copy.copy}">${icon('<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H3V5a2 2 0 0 1 2-2h10v2"/>')}</button><span role="status" class="copy-status"></span></div><div class="social-row">${socials.map(([f,ic,name,kind])=>anchor(f.link,kind==='tel'?name+' '+f.link:name,'social',ic+name+(kind==='tel'?'':arrow),kind)).join('')}</div></div>`
  $('.reach-link').innerHTML=envelope
  $('.reach-link').title=copy.invite
  $('.reach-link').setAttribute('aria-label',copy.invite)
@@ -1131,13 +1167,19 @@ function render(){
  if(!f.link)return '<span class="link unavailable" title="'+E(g.missing)+'" aria-disabled="true">'+img+E(f.label)+'</span>'
  return anchor(f.link,key==='Phone'?f.label+' '+f.link:f.label,'link',img+E(f.label)+arrow,['web','web','email','tel'][i])
  }).join('')
- $('#about .wrap').innerHTML=`<div><div class="kicker">${E(a.kicker)}</div><h1>${E(a.greeting)} <i>${E(a.firstName)}</i></h1><p class="intro">${E(a.before)} <b>${E(a.emphasis)}</b> ${E(a.after)}</p><div class="contact">${buttons}</div></div>`+(artURL(a.artwork)?`<img class="portrait" src="${E(a.artwork)}" alt="${E(a.artAlt)}">`:'')
+ $('#about .wrap').innerHTML=`<div><div class="kicker">${E(a.kicker)}</div><h1>${E(a.greeting)} <i>${E(a.firstName)}</i></h1><p class="intro">${E(a.before)} <b>${E(a.emphasis)}</b> ${E(a.after)}</p>${a.aside?'<p class="intro">'+E(a.aside)+'</p>':''}<div class="contact">${buttons}</div></div>`+(artURL(a.artwork)?`<img class="portrait" src="${E(a.artwork)}" alt="${E(a.artAlt)}">`:'')
  for(let k of ['work','lead'])$('#'+k+' .wrap').innerHTML=timeline(k)
  const projects=cfg.projects,skills=cfg.skills
  $('#projects .wrap').innerHTML=heading(projects)+'<div class="projects">'+projects.items.map((p,i)=>anchor(p.link,p.name+' · '+p.tools+' · GitHub','project',artwork(artURL(p.image)||(p.name===['Index','Pulse'][i]?mockSVG(i):fallback({name:p.name,i:6})),E(p.imageAlt||p.name))+`<div class="prose"><p class="desc">${E(p.description)}</p><ul class="tools">${(p.tools||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>'<li>'+E(t)+'</li>').join('')}</ul><div class="labels"><span class="btn">${github} ${E(projects.linkLabel)} ${arrow}</span></div></div>`)).join('')+'</div>'
  $('#skills .wrap').innerHTML=heading(skills)+'<div id="skills-grid"></div>'
  skillsGrid($('#skills-grid'),skills.items)
  renderNewSections()
+ // Number sections in the order they appear, in either language.
+ all('main>section .kicker').forEach((label,index)=>{
+  const number=document.createElement('b')
+  number.textContent=String(index+1).padStart(2,'0')
+  label.prepend(number,document.createTextNode(' '))
+ })
  $('footer .wrap').innerHTML='<span class="meta">'+E(g.footer)+'</span><a href="#home">'+E(g.back)+'</a>'
  $('#watch').textContent=g.film
  $('#explore').textContent=g.scroll
