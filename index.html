@@ -921,7 +921,7 @@ header .reach-link svg{width:19px;height:19px}
  #home #about>.wrap{min-height:calc(var(--screen) - 130px);padding:clamp(16px,3svh,40px) 0}
  #home #about .strip{position:static;background:none;margin:0;padding:10px 0 25px;pointer-events:none;visibility:visible;opacity:1}
  #home #about .strip svg{animation:none}
- html[data-dream="tour"] #home #about .strip svg{animation:scrollCue 1.85s ease-in-out 3}
+ html[data-dream="tour"] #home #about .strip svg{animation:scrollCue 1.7s .55s ease-in-out 2}
  #home #capabilities>.wrap{min-height:0;padding-block:clamp(34px,6svh,68px)}
  #home :is(#work,#lead,#projects,#skills)>.wrap{padding-block:clamp(30px,5svh,68px)}
  #home #skills{min-height:0}
@@ -1035,48 +1035,49 @@ header .reach-link svg{width:19px;height:19px}
  html[data-dream="tour"] :is(header,#about .wrap,#about .strip),#replay{animation:none}
 }
 @media screen{
- #home footer .return{gap:12px;max-width:100%}
- #dive-help{letter-spacing:.012em;font-weight:600;line-height:1.35}
- #home footer #dive-help{font-size:clamp(15px,1.2vw,18px);color:#fff6e8}
- #dive{padding:14px 24px 14px 19px;gap:13px;position:relative;isolation:isolate;
-  border:1px solid #fff3d9;background:linear-gradient(110deg,#ffebc9 0%,#ffdda5 80%,#ffebc7);
-  color:#101b2b;box-shadow:inset 0 1px 0 #fff7,0 5px 23px #0309158a,0 0 28px #ffbf651e;
-  transition:box-shadow .25s ease,transform .25s ease}
- #dive .pool-mark{width:35px;height:35px}
- #dive .arrow{width:19px;height:19px;transition:transform .25s}
- #dive:enabled:is(:hover,:focus-visible){background:#fff0cf;box-shadow:0 0 0 5px #ffe4b228,0 7px 30px #01091899}
+ #home footer .return{max-width:100%}
+ #dive{
+  min-height:58px;padding:14px 28px;gap:16px;
+  border:1px solid #fff0cc;color:#090c10;
+  background:linear-gradient(108deg,#ffedcb,#ffdc9e);
+  box-shadow:inset 0 1px 0 #fff7,0 5px 23px #0309158a,0 0 28px #ffbf651e;
+  transition:box-shadow .25s ease,transform .25s ease
+ }
+ #dive .arrow{width:23px;height:23px;transition:transform .25s}
+ #dive:enabled:is(:hover,:focus-visible){background:#ffebc6;box-shadow:0 0 0 5px #ffe4b228,0 7px 30px #01091899}
  #dive:enabled:is(:hover,:focus-visible) .arrow{transform:translateX(3px)}
  #dive:enabled:active{transform:scale(.98)}
- html[data-guided] #about .strip svg{animation:none!important}
  html[data-guided]{overflow-anchor:none}
- html[data-guided] .reveal{transition-duration:.4s}
- html[data-guided] #home #about .strip{pointer-events:none}
 }
 @media screen and (max-width:760px){
- /* Keep the path stable even when a logo has not finished downloading. */
  .position .artwork img:is([data-file*="work2."],[data-file*="work3."],[data-file*="lead2."],[src*="work2."],[src*="work3."],[src*="lead2."]){aspect-ratio:auto 3}
  #lead .position .artwork img:is([data-file*="lead0."],[data-file*="lead1."],[data-file*="lead3."],[src*="lead0."],[src*="lead1."],[src*="lead3."]){aspect-ratio:auto 1}
- #home footer .return{gap:10px}
- #dive{padding:12px 17px;gap:10px;font-size:17px}
- #dive .pool-mark{width:30px;height:30px}
- html[data-guided] #explore{font-size:clamp(16px,4.6vw,19px)}
+ #dive{padding:12px 25px;min-height:54px;gap:13px;font-size:18px}
 }
 @media screen and (prefers-reduced-motion:no-preference){
- #dive:enabled .ball{animation:drop-shot 2.8s cubic-bezier(.32,0,.28,1) 2}
- #dive:enabled .rings{transform-origin:20px 29px;animation:shot-ripple 2.8s ease-out 2}
- @keyframes drop-shot{0%,35%,100%{transform:translateY(0)}14%{transform:translateY(5px)}}
- @keyframes shot-ripple{0%,12%,65%,100%{transform:scale(1);opacity:1}30%{transform:scale(1.13,1.09);opacity:.52}}
+ #dive:enabled:not(:hover):not(:focus-visible) .arrow{animation:invite 1.85s ease-in-out 2}
+ @keyframes invite{0%,18%,80%,100%{transform:translateX(0)}48%{transform:translateX(5px)}}
 }
-@media screen{
- /* Keep the card tint while the scenery moves. Per-card blur would require
-    sampling the live video again for every card on every rendered frame. */
- html[data-guided] main :is(.position,.project,.contact .link,.project-pager button,.example,#skills .region){
-  -webkit-backdrop-filter:none;backdrop-filter:none
- }
- html[data-guided] main :is(.position,.project){background:rgba(8,17,30,.92)}
- html[data-guided] main .contact .link{background:#0b182ae0}
- html[data-guided] #skills .region{background:linear-gradient(135deg,#17283eee,#0a1424ea)}
- html[data-guided] main .reveal.wait{transition:none}
+@media screen and (prefers-reduced-motion:reduce){
+ #dive,#dive .arrow{transition:none;transform:none!important}
+}
+/* Leave room for the cue before the first input, even on short phones. */
+@media screen and (prefers-reduced-motion:no-preference){
+ #home main>.cue:first-child{height:min(3svh,26px)}
+}
+@media screen and (max-height:740px) and (max-width:865px){
+ #home #about>.wrap{padding-block:26px 10px}
+ #home #about .contact{margin-top:14px}
+ #home #about h1{margin-block:5px 10px}
+ #home #about .strip{display:grid;grid-template-columns:auto auto;gap:4px 7px;padding-block:4px 15px}
+ #home #about #watch{grid-column:1/-1;justify-content:center}
+ #home #about .strip svg{width:21px;height:21px}
+}
+/* In a shallow viewport the contact row can be below the fold. */
+@media screen and (max-height:640px), screen and (max-height:740px) and (max-width:365px){
+ #home #about{display:flex;flex-direction:column;align-items:center}
+ #home #about>.wrap{padding-top:16px}
+ #home #about .strip{order:-1;padding-block:clamp(20px,5svh,34px) 0}
 }
 </style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><a class="reach-link" href="#connect" aria-label="Contact"></a><div class="preferences"><button type="button" id="quality-button" aria-expanded="false" aria-controls="quality-menu" aria-label="Video quality"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h4m4 0h6M3 14h7m4 0h3"/><circle cx="9" cy="5" r="2.3"/><circle cx="12" cy="14" r="2.3"/></svg><span>Auto</span></button><div id="quality-menu" hidden></div><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
@@ -1391,13 +1392,8 @@ function render(){
  })
  $('footer .wrap').innerHTML=`<span class="meta">${E(g.footer)}</span>
  <div class="return">
-  <small id="dive-help">${fr?'Et la bille blanche ?':'Remember the cue ball?'}</small>
-  <button id="dive" disabled type="button" aria-describedby="dive-help">
-   <svg class="pool-mark" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-    <g class="rings"><ellipse cx="20" cy="29" rx="17.5" ry="6.2"/><ellipse cx="20" cy="29" rx="9.1" ry="2.9"/></g>
-    <g class="ball"><circle cx="20" cy="12.8" r="8.3" fill="#fffaf0"/><path d="M15.6 12a4.7 4.7 0 0 1 3.7-3.8" stroke-width="1.6"/></g>
-   </svg>
-   ${fr?'Faire le grand saut':'Take the plunge'}
+  <button id="dive" disabled type="button">
+   ${fr?'Plonger':'Jump in'}
    <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
   </button>
  </div>`
@@ -1536,9 +1532,8 @@ function update(guidedY){
  content.style.setProperty('--passed',y+'px')
  let i=0
  while(i<blocks.length-1&&y>=coords[i+1])i++
- if(held&&Math.abs(y-held.y)>.75)held=null
  const nearingPool=i===blocks.length-1&&y>=extent-Math.min(68,(extent-coords[i])*.2)
- pendingFrame=guide?Math.min(POOL-1,Math.floor(guide.frame)):held?held.frame:nearingPool?POOL:frameAt(y,i)
+ pendingFrame=guide?Math.max(WATER,currentFrame()):nearingPool?POOL:frameAt(y,i)
  if(i!==active){
   active=i
   const navIndex=[0,0,1,2,3,4,5][i]
@@ -1549,16 +1544,21 @@ function update(guidedY){
   if(movie.seeking||offline)syncDive()
  }
 }
-function requestUpdate(){if(!guide&&!scheduled){scheduled=true;requestAnimationFrame(()=>update())}}
+function requestUpdate(){
+ if(guide){
+  if(Math.abs(scrollY-guide.y)>1)takeControl()
+  return
+ }
+ if(!scheduled){scheduled=true;requestAnimationFrame(()=>update())}
+}
 function stopWatch(){
  cancelAnimationFrame(monitor)
  if(rvfc)movie.cancelVideoFrameCallback?.(rvfc)
  rvfc=monitor=0
 }
-// The video is the clock. The scroll curve goes through the actual positions
-// of the sections, with a shared slope at each boundary and gentle endpoints.
+// Map manual scrolling to the actual positions of the portfolio sections.
 const replay=$('#replay'),stage=$('#stage')
-let guide=null,guideRAF=0,track=[],lastMouse=null,held=null
+let guide=null,guideRAF=0,track=[],lastMouse=null,landing=null
 function sizeFilm(){
  const ratio=(movie.videoWidth||16)/(movie.videoHeight||9)
  const viewport=stage.clientWidth/Math.max(1,stage.clientHeight)
@@ -1580,15 +1580,17 @@ function buildTrack(){
  })
 }
 function positionAt(seg,t){return seg.y+t*(seg.a+t*(seg.b+t*seg.c))}
-function scrollAt(f){
- let i=0
- while(i<track.length-1&&f>=sceneStart[i+1])i++
- const seg=track[i]
- return positionAt(seg,clamp((f-seg.start)/seg.frames))
-}
 function frameAt(y,i){
- if(y<=0)return WATER
  if(y>=extent-1)return POOL
+ if(i===0&&landing){
+  if(Math.abs(y-landing.y)<.75)return landing.frame
+  if(y>landing.y)return Math.max(landing.frame,frameOnTrack(y,i))
+  return Math.min(landing.frame,frameOnTrack(y,i))
+ }
+ return frameOnTrack(y,i)
+}
+function frameOnTrack(y,i){
+ if(y<=0)return WATER
  const seg=track[i]
  let lo=0,hi=1
  for(let n=0;n<11;n++){
@@ -1598,64 +1600,41 @@ function frameAt(y,i){
  }
  return Math.min(POOL-1,Math.round(seg.start+seg.frames*(hi+lo)/2))
 }
-function showCue(){
- const touch=matchMedia('(pointer:coarse)').matches
- $('#explore').textContent=guide?(touch?say('Tap to pause the tour','Touchez pour faire une pause'):say('Move your mouse to pause','Bougez la souris pour faire une pause')):g.scroll
- root.toggleAttribute('data-guided',!!guide)
-}
+// A short invitation to scroll. Never advance to the next section on a timer.
+// Let playback cross the water naturally, then hold the frame that corresponds
+// to the end of this small movement. No seek, source change, or rate change.
+const HINT_MS=3600
 function stopGuide(){
  if(!guide)return
- clearTimeout(guide.timer)
  cancelAnimationFrame(guideRAF)
  guideRAF=0
  guide=null
  resume=false
  movie.pause()
- showCue()
+ root.removeAttribute('data-guided')
 }
 function takeControl(){
  if(!guide)return
- if(scrollY>=extent-1){arriveAtPool();return}
  stopGuide()
- // Preserve the exact displayed frame during a pointer-only pause. There
- // is no seek until the visitor actually changes the scroll position.
- held={y:scrollY,frame:Math.min(POOL,Math.max(WATER,currentFrame()))}
+ // Anchor manual scrolling to what the visitor actually saw, including
+ // interruptions before the motion finished or a delayed video frame.
+ const frame=Math.max(WATER,Math.min(currentFrame(),sceneStart[1]-1))
+ landing={y:scrollY,frame}
  update()
-}
-function arriveAtPool(){
- if(!guide||phase!=='tour')return
- stopGuide()
- held=null
- window.scrollTo({top:extent,behavior:'instant'})
- update()
-}
-function guardPool(){
- if(!guide||guide.suspended)return
- clearTimeout(guide.timer)
- const left=((POOL+.12)/FPS-movie.currentTime)*1000
- if(left<=1){arriveAtPool();return}
- guide.timer=setTimeout(guardPool,Math.max(12,left))
 }
 function autoStep(now){
- if(!guide||guide.suspended||phase!=='tour')return
- const f=movie.currentTime*FPS
- if(f>=POOL+.12){arriveAtPool();return}
- // Interpolate between media clock readings, including browsers which
- // round currentTime. Never push the scroll ahead during a network stall.
- const elapsed=Math.max(0,now-guide.last)
- guide.last=now
- if(movie.readyState>=3&&!movie.paused&&!movie.seeking){
-  const predicted=guide.frame+Math.min(70,elapsed)*FPS/1000
-  const error=f-predicted
-  const rate=1-Math.exp(-elapsed/90)
-  guide.frame=Math.max(guide.frame,Math.min(f+1.2,predicted+error*rate))
- }
- const y=Math.round(scrollAt(guide.frame))
- if(guide.y!==y){
-  guide.y=y
+ if(!guide||phase!=='tour')return
+ if(Math.abs(scrollY-guide.y)>1){takeControl();return}
+ if(!movie.paused&&currentFrame()>=guide.endFrame)movie.pause()
+ if(!guide.start)guide.start=now
+ const t=clamp((now-guide.start)/HINT_MS)
+ const y=Math.round(guide.distance*t*t*(3-2*t))
+ if(y!==guide.y){
   window.scrollTo({top:y,behavior:'instant'})
+  guide.y=y
   update(y)
  }
+ if(t>=1){takeControl();return}
  guideRAF=requestAnimationFrame(autoStep)
 }
 function pointerMotion(event){
@@ -1676,16 +1655,18 @@ function openTour(){
  hideControl()
  window.scrollTo({top:0,behavior:'instant'})
  const automatic=!offline&&!still.matches&&!document.hidden&&!movie.paused
- if(automatic)guide={frame:WATER,last:performance.now(),y:0,timer:0,suspended:false}
+ if(automatic)guide={start:0,y:0,distance:0,endFrame:WATER}
  else movie.pause()
  lock('tour')
  prepareArtwork()
  pendingFrame=WATER
- showCue()
  measure()
  requestAnimationFrame(mountArt)
  if(guide){
-  guardPool()
+  const distance=Math.round(Math.min(54,innerHeight*.06,coords[1]*.2))
+  guide.distance=distance
+  guide.endFrame=frameOnTrack(distance,0)
+  root.setAttribute('data-guided','')
   guideRAF=requestAnimationFrame(autoStep)
  }
 }
@@ -1694,7 +1675,7 @@ function openTour(){
 function resetOpening(){
  stopWatch()
  clearTimeout(waitTimer);clearTimeout(slowTimer)
- resume=false;blocked=false;held=null;sampleFrames=null
+ resume=false;blocked=false;landing=null;sampleFrames=null
  startAt=0;tries=0;pendingFrame=WATER;active=-1
  movie.muted=movie.defaultMuted=true
  movie.playbackRate=1
@@ -1714,7 +1695,7 @@ function showReplay(){
  replay.focus({preventScroll:true})
 }
 function parkFilm(){
- if(phase==='tour'&&guide){arriveAtPool();return}
+ if(phase==='tour'&&guide){takeControl();return}
  if(phase!=='outro')return
  stopWatch();hideControl()
  resume=false;blocked=false;priming=false
@@ -1801,19 +1782,7 @@ let resume=false
 document.addEventListener('visibilitychange',()=>{
  if(phase==='replay')return
  if(phase==='tour'){
-  if(!guide)return
-  if(document.hidden){
-   guide.suspended=true
-   clearTimeout(guide.timer)
-   cancelAnimationFrame(guideRAF)
-   movie.pause()
-  }else if(guide.suspended){
-   guide.suspended=false
-   guide.last=performance.now()
-   playFilm()
-   guardPool()
-   guideRAF=requestAnimationFrame(autoStep)
-  }
+  if(document.hidden)takeControl()
   return
  }
  if(document.hidden){resume=!movie.paused;movie.pause()}
@@ -2187,7 +2156,7 @@ if('IntersectionObserver' in window&&!still.matches){
 observeReveals()
 const resize=window.ResizeObserver?new ResizeObserver(()=>requestAnimationFrame(measure)):{observe(){}}
 for(const el of [...blocks,$('header'),$('footer')])resize.observe(el)
-addEventListener('resize',measure,{passive:true})
+addEventListener('resize',()=>{takeControl();measure()},{passive:true})
 addEventListener('scroll',requestUpdate,{passive:true})
 addEventListener('pageshow',measure)
 still.addEventListener('change',()=>{takeControl();measure()})
@@ -2198,7 +2167,7 @@ $('.language').addEventListener('click',event=>{
  const button=event.target.closest('[data-lang]')
  if(!button||button.getAttribute('aria-pressed')==='true')return
  const value=button.dataset.lang
- held=null;measure()
+ landing=null;measure()
  const scene=active
  const fraction=clamp((scrollY-coords[scene])/Math.max(1,coords[scene+1]-coords[scene]))
  const offset=$('#project-gallery')?.scrollLeft||0
