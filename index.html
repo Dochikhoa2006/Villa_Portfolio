@@ -742,13 +742,48 @@ dialog .primary{margin-top:14px}
 #projects .desc{min-height:3lh;margin-bottom:15px;white-space:normal;text-wrap:pretty;font-size:clamp(14px,5.65cqi,16px)}
 #projects .tools{justify-content:center;text-align:center}
 
-</style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
+/* Language selection stays in the header above the film. */
+.language{display:flex;align-items:center;flex:none;gap:2px;padding:3px;border-radius:24px;border:1px solid #fae9ca66;background:#091424db;box-shadow:0 2px 10px #01081238}
+.language button{position:relative;min-width:43px;min-height:32px;padding:0 10px;border-radius:22px;letter-spacing:.055em;color:#fff;font:700 13px/1 DM,Arial,sans-serif;touch-action:manipulation}
+.language button:before{content:"";position:absolute;inset:-6px 0}
+.language button[aria-pressed=true]{background:#ffe1b7;color:#172033;box-shadow:0 1px 5px #0003}
+.language button[aria-pressed=false]:hover{background:#ffffff25}
+.language button:focus-visible{outline:2px solid white;outline-offset:2px}
+header .brand{white-space:nowrap}
+header nav{margin-left:auto;white-space:nowrap}
+@media(min-width:761px){header>.wrap{gap:clamp(18px,3vw,43px)}}
+@media(min-width:761px) and (max-width:1000px){header>.wrap{width:94%;gap:15px}header nav{gap:clamp(11px,1.7vw,17px);font-size:13px}}
+@media(max-width:760px){
+ header .language{grid-row:1;grid-column:2}
+ header nav{margin:0}
+ .language button{min-height:30px}
+ header>.wrap{padding-top:8px;gap:3px}
+}
+:lang(fr) .heading h2{text-wrap:balance}
+html:lang(fr) #about h1{font-size:clamp(48px,7vw,94px)}
+html:lang(fr) .position .dateinfo{align-items:flex-start;flex-direction:column;gap:8px}
+html:lang(fr) .position .role-name{border:none;padding:0}
+html:lang(fr) #work .heading,html:lang(fr) #lead .heading{align-items:flex-start;flex-direction:column;gap:13px}
+html:lang(fr) #projects .desc{font-variant-numeric:lining-nums}
+@media(max-width:760px){
+ html:lang(fr) #about h1{font-size:clamp(41px,12.7vw,74px)}
+ html:lang(fr) header nav{font-size:clamp(11px,3.38vw,13px);letter-spacing:-.025em}
+ html:lang(fr) #explore{font-size:clamp(16px,4.65vw,19px)}
+ html:lang(fr) #watch{font-size:clamp(10px,3.1vw,13px);letter-spacing:.13em;gap:8px}
+ html:lang(fr) #watch:before,html:lang(fr) #watch:after{width:22px}
+}
+@media(max-width:420px){
+ html:lang(fr) .contact .out{display:none}
+ html:lang(fr) .contact .link{padding:10px;gap:8px}
+}
+@media(forced-colors:active){.language button[aria-pressed=true]{outline:2px solid Highlight}}
+</style><body id="home"><header><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 38 36" fill="currentColor"><path d="M1 3h8v30H1zM11 17 22 3h10L20 17l13 16H22L11 19Z"/><circle cx="33" cy="17" r="4"/></svg>Kelvin Do</a><nav><a href="#about" class="on">About</a><a href="#work">Work</a><a href="#lead">Leadership</a><a href="#projects">Projects</a><a href="#skills">Skills</a></nav><div class="language" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en" aria-label="English" title="English" aria-pressed="true">EN</button><button type="button" data-lang="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="false">FR</button></div><button class="pill" id="setup">Sample data <svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" fill="white" stroke-width="1.5"><path d="M1 5h14M1 11h14"/><circle cx="5" cy="5" r="2"/><circle cx="11" cy="11" r="2"/></svg></button></div></header>
 
 <div id="stage"><video id="film" muted playsinline preload="auto" poster="media/first.jpg" aria-hidden="true" disablepictureinpicture></video>
 <div class="strip"><span id="watch"></span><span id="explore"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></div></div>
 <main><div class="cue" data-for="about" aria-hidden="true"></div><section id="about"><div class="wrap"></div></section><div class="cue" data-for="work" aria-hidden="true"></div><section id="work"><div class="wrap"></div></section><div class="cue" data-for="lead" aria-hidden="true"></div><section id="lead"><div class="wrap"></div></section><div class="cue" data-for="projects" aria-hidden="true"></div><section id="projects"><div class="wrap"></div></section><div class="cue" data-for="skills" aria-hidden="true"></div><section id="skills"><div class="wrap"></div></section>
 <footer><div class="wrap"></div></footer></main><dialog><button id="exit" aria-label="Close">×</button><p id="notice"></p></dialog>
-<noscript>Enable JavaScript to view this interactive portfolio.</noscript>
+<noscript>Enable JavaScript to view this interactive portfolio. <span lang="fr">Activez JavaScript pour consulter ce portfolio interactif.</span></noscript>
 <script src="movie.js"></script><script src="content.js?v=portfolio-8"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
@@ -771,7 +806,7 @@ const marks=[
  ['#142b39','<path d="M3 21h9l5-12 6 21 5-13 3 4h6" stroke="#69f5c6" stroke-width="4" fill="none"/>']]
 const glyphs=["M8 6 2 12l6 6M16 6l6 6-6 6M14 3l-4 18","M6 5h12v14H6ZM10 9h4v6h-4ZM3 9h3m-3 6h3m12-6h3m-3 6h3M9 2v3m6-3v3M9 19v3m6-3v3","M2 4h20v16H2ZM2 9h20M8 9v11","M3 3h18v7H3ZM3 14h18v7H3ZM7 6.5h1M7 17.5h1","M3 6c0-5 18-5 18 0S3 11 3 6v12c0 5 18 5 18 0V6M3 12c0 5 18 5 18 0","M6 18a5 5 0 0 1-.5-10 7 7 0 0 1 13 1.5A4.3 4.3 0 0 1 19 18ZM12 20v-8m-3 3 3-3 3 3"]
 function escapeText(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-const mon='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+
 function month(s){return 12*Number(s.slice(0,4))+Number(s.slice(5))-1}
 function range(a,b){return mon[a%12]+(Math.floor(a/12)!=Math.floor(b/12)?' '+Math.floor(a/12):'')+' – '+mon[b%12]+' '+Math.floor(b/12)}
 const labelDate=a=>mon[a%12]+' '+Math.floor(a/12)
@@ -834,14 +869,78 @@ function skillsGrid(mount,items,edit){
    const pos=icons.get(word.trim().toLowerCase())
    if(pos){logo.classList.add('crop');logo.style.backgroundPosition=((pos[0]-36)/(1500-72)*100)+'% '+((pos[1]-36)/(1372-72)*100)+'%'}
    else logo.textContent=word.slice(0,2).toUpperCase()
-   const cap=document.createElement('span');cap.className='skillText';cap.textContent=word.replace('JavaScript/','JavaScript/\u200b')
+   const cap=document.createElement('span');cap.className='skillText';cap.textContent=(fr?skillLabels[word]||word:word).replace('JavaScript/','JavaScript/\u200b')
    tile.append(logo,cap);tiles.append(tile)
   })
   area.append(card)
  })
 }
-const cfg=window.PORTFOLIO, E=v=>escapeText(String(v??''))
-const keys=['about','work','lead','projects','skills'],g=cfg.general,d=cfg.details
+const en=window.PORTFOLIO
+// Reuse the original artwork, dates, contact details, and destination URLs.
+function frenchVersion(base){
+ const jobs=(items,labels)=>items.map((item,i)=>{
+  if(!labels[i])return item
+  const [title,description]=labels[i]
+  return {...item,title,description,imageAlt:item.name+' · '+title}
+ })
+ const projects=[
+  ['Système RAG multiclient','J’ai conçu un système RAG qui répond aux questions sur les politiques tout en isolant les données de chaque client.'],
+  ['SympScan · Assistant médical Graph-RAG','J’ai combiné la recherche hybride et un graphe de connaissances pour répondre aux questions sur les symptômes.'],
+  ['Agent conversationnel entraîné par RLHF','Mon agent entraîné par RLHF a battu le modèle de référence dans environ 91 % des comparaisons.'],
+  ['Détection des questions en double sur Quora','Sur plus de 404 000 paires de questions Quora, mon détecteur de doublons a obtenu un score ROC-AUC de 0,82.'],
+  ['Analyse des sentiments en cinq catégories sur Amazon Appstore','J’ai classé les avis de l’Amazon Appstore en cinq catégories de sentiment avec un taux de réussite de 83,1 %.'],
+  ['Apprentissage par renforcement profond dans GridWorld','J’ai comparé la convergence et la navigation de trois agents sur trois grilles de 10 × 10.'],
+  ['Classification des troubles du sommeil','À partir de données physiologiques, mon modèle a classé les troubles du sommeil avec un score F1 macro de 0,88.']
+ ]
+ const groups=['Langages','IA et apprentissage automatique','Développement côté serveur','Infonuagique et DevOps','Systèmes d’apprentissage automatique']
+ return {...base,
+  general:{...base.general,pageTitle:'Je suis Kelvin.',back:'Haut de page ↑',scroll:'Faites défiler pour explorer',film:'Visite du portfolio',missing:'Ce lien n’est pas encore disponible.'},
+  about:{...base.about,nav:'Profil',kicker:'01   À propos de moi',greeting:'Je suis',before:'Je conçois des',emphasis:'moteurs de recherche alimentés par l’IA',after:'qui gardent le fil de vos questions. J’étudie à l’Université Concordia et j’ai contribué à la création d’un assistant CRM chez FPT Software.',artAlt:'Courbe de Gauss dorée traversée par un réseau de points bleu saphir et ivoire.'},
+  contact:{...base.contact,Gmail:{...base.contact.Gmail,label:'Courriel'},Phone:{...base.contact.Phone,label:'Téléphone'}},
+  work:{...base.work,nav:'Stages',kicker:'02   Parcours',heading:'Expérience professionnelle',singular:'stage',plural:'stages',items:jobs(base.work.items,[
+   ['Stagiaire en génie logiciel','Stage prévu pour l’hiver 2027'],
+   ['Stagiaire en génie logiciel','Collaboration avec des doctorants sous la direction du professeur Emad Shihab'],
+   ['Stagiaire en intelligence artificielle','Assistant CRM multiagent et automatisation des processus'],
+   ['Stagiaire en génie logiciel','Système de recommandation de films']
+  ])},
+  lead:{...base.lead,nav:'Engagement',kicker:'03   Communauté',heading:'Leadership et engagement',singular:'engagement',plural:'engagements',items:jobs(base.lead.items,[
+   ['Bénévole aux événements','Gestion de la logistique et des inscriptions aux événements'],
+   ['Tuteur auprès des pairs','Accompagnement en programmation, en mathématiques et en résolution de problèmes'],
+   ['Bénévole aux portes ouvertes','Accueil et orientation des visiteurs et gestion des inscriptions aux portes ouvertes'],
+   ['Formateur communautaire','Participation à des activités de nettoyage organisées par des étudiants']
+  ])},
+  projects:{...base.projects,nav:'Projets',kicker:'04   Réalisations',heading:'Projets',linkLabel:'Voir sur GitHub',items:base.projects.items.map((item,i)=>{
+   if(!projects[i])return item
+   const [name,description]=projects[i]
+   const tools=item.tools.replace('RoBERTa reward model','Modèle de récompense RoBERTa').replace('Softmax Regression','Régression softmax')
+   return {...item,name,description,tools,imageAlt:name}
+  })},
+  skills:{...base.skills,nav:'Compétences',kicker:'05   Outils',heading:'Compétences techniques',items:base.skills.items.map((s,i)=>({...s,name:groups[i]||s.name}))},
+  details:{...base.details,month:'mois',months:'mois',ofExperience:'d’expérience',monthHint:'Chaque mois compte une seule fois, jusqu’au mois en cours inclus.',present:'aujourd’hui'}
+ }
+}
+const skillLabels={'REST APIs':'API REST','Hybrid Retrieval':'Recherche hybride','Reranking':'Reclassement','A/B Testing':'Tests A/B','Load Testing':'Tests de charge','P50/P95 Monitoring':'Suivi P50/P95'}
+const languages={en,fr:frenchVersion(en)}
+const langKey='kelvin.portfolio.language'
+function initialLanguage(){
+ const query=new URL(location.href).searchParams.get('lang')
+ if(query==='fr'||query==='en')return query
+ try{return localStorage.getItem(langKey)==='fr'?'fr':'en'}catch{return 'en'}
+}
+let fr,cfg,g,d,mon
+const keys=['about','work','lead','projects','skills'],E=v=>escapeText(String(v??''))
+function selectLanguage(value){
+ fr=value==='fr'
+ cfg=languages[value];g=cfg.general;d=cfg.details
+ mon=(fr?'janv. févr. mars avr. mai juin juill. août sept. oct. nov. déc.':'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ')
+ document.documentElement.lang=fr?'fr-CA':'en'
+ $('.language').setAttribute('aria-label',fr?'Langue':'Language')
+ for(const b of all('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===value))
+ $('#exit').setAttribute('aria-label',fr?'Fermer':'Close')
+ $('nav').setAttribute('aria-label',fr?'Navigation principale':'Main navigation')
+}
+selectLanguage(initialLanguage())
+
 const artURL=u=>typeof u==='string' && (/^data:image\/(png|webp|jpeg|svg\+xml|avif|gif);base64,/i.test(u)||/^content\/[a-z0-9_.\/-]+$/i.test(u))?u:''
 function media(u,alt){return '<img alt="'+E(alt)+'" src="'+E(artURL(u))+'">'}
 function anchor(url,name,cls,inside,kind='web'){
@@ -855,9 +954,9 @@ function anchor(url,name,cls,inside,kind='web'){
 const fallback=(j)=>sampleMark({...j,org:E(j.name)})
 function roleCard(j,type){
  const linked=/^https:\/\/(www\.)?linkedin\.com\//i.test(j.link)
- const label=linked?d.profile:'Website'
+ const label=linked?d.profile:fr?'Site Web':'Website'
  const link=anchor(j.link,j.name+' · '+j.title+' · '+label,'btn open-role',(linked?linkedin:path('M3 12h18M12 3c6 4 6 14 0 18-6-4-6-14 0-18M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0'))+' '+E(label)+' '+arrow)
- const date=j.end?spanDate(j.a,j.b):j.future?'Starts '+labelDate(j.a):labelDate(j.a)+' – '+E(d.present)
+ const date=j.end?spanDate(j.a,j.b):j.future?(fr?'Dès ':'Starts ')+labelDate(j.a):labelDate(j.a)+' – '+E(d.present)
  const art=artwork(artURL(j.image)||fallback(j),E(j.imageAlt||j.name))
  const role=j.title?'<h3 class="role-name">'+E(j.title)+'</h3>':''
  return `<article id="${type}-role-${j.id}" tabindex="-1" class="position${type==='work'&&/^nokia$/i.test(j.name.trim())?' nokia':''}">${art}<div class="roletext"><div class="dateinfo"><b class="period-label">${path('M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18')}${date}</b>${role}</div>${j.description?'<p>'+E(j.description)+'</p>':''}<div class="linksrow">${link}</div></div></article>`
@@ -865,9 +964,9 @@ function roleCard(j,type){
 const heading=(s,suffix='')=>`<div class="heading"><div><div class="kicker">${E(s.kicker)}</div><h2>${E(s.heading)}</h2></div>${suffix}</div>`
 function formatExperience(total){
  const years=Math.floor(total/12),months=total%12,parts=[]
- if(years)parts.push('<b>'+years+'</b> '+(years===1?'year':'years'))
+ if(years)parts.push('<b>'+years+'</b> '+(fr?(years===1?'an':'ans'):(years===1?'year':'years')))
  if(months||!years)parts.push('<b>'+months+'</b> '+E(months===1?d.month:d.months))
- return parts.join(' ')+ ' '+E(d.ofExperience)
+ return parts.join(fr?' et ':' ')+ ' '+E(d.ofExperience)
 }
 function timeline(type){
  const s=cfg[type],now=new Date()
@@ -913,14 +1012,20 @@ $('#setup').onclick=()=>info(g.sampleNote)
 $('#exit').onclick=()=>$('dialog').close()
 document.addEventListener('click',e=>{if(e.target.closest('[data-empty]')){e.preventDefault();info(g.missing)}})
 render()
-function projectNavigation(){
+let galleryObserver
+function projectNavigation(offset=0){
  const list=$('#projects .projects'),cards=[...list.querySelectorAll('.project')]
  if(cards.length<2)return
  list.id='project-gallery'
  const bar=document.createElement('div')
  bar.className='project-pager'
  bar.innerHTML='<button type="button" aria-label="Previous project" aria-controls="project-gallery">'+path('M20 12H4m7-7-7 7 7 7')+'</button><output aria-live="polite" aria-label="Project number"></output><button type="button" aria-label="Next project" aria-controls="project-gallery">'+path('M4 12h16m-7-7 7 7-7 7')+'</button>'
+ if(fr){
+  const labels=['Projet précédent','Numéro du projet','Projet suivant']
+  Array.from(bar.children).forEach((node,i)=>node.setAttribute('aria-label',labels[i]))
+ }
  list.after(bar)
+ if(offset)list.scrollLeft=offset
  const [prev,next]=bar.querySelectorAll('button'),counter=bar.querySelector('output')
  const mid=r=>r.left+r.width/2
  function nearest(){
@@ -948,7 +1053,8 @@ function projectNavigation(){
   if(list.scrollWidth<=list.clientWidth+1||!['ArrowLeft','ArrowRight'].includes(e.key))return
   e.preventDefault();cards[nearest()+(e.key==='ArrowLeft'?-1:1)]?.focus({preventScroll:true})
  })
- new ResizeObserver(paint).observe(list)
+ galleryObserver=new ResizeObserver(paint)
+ galleryObserver.observe(list)
  paint()
 }
 projectNavigation()
@@ -990,7 +1096,7 @@ function initSource(){
  if(filmState==='new'&&!still.matches)loadVariant(navigator.connection?.saveData?'compact':'seek-4k')
 }
 const content=$('main'),strip=$('#stage .strip')
-function measure(){
+function measure(defer){
  bar=$('header').offsetHeight
  root.style.setProperty('--bar',bar+'px')
  extent=Math.max(document.documentElement.scrollHeight-innerHeight,1)
@@ -999,7 +1105,7 @@ function measure(){
  coords=tops.map((top,i)=>i===0?0:Math.min(extent-1,Math.max(0,
   (top-innerHeight+tops[i-1]+blocks[i-1].offsetHeight-bar)/2)))
  coords.push(extent)
- update()
+ if(defer!==true)update()
 }
 function update(){
  scheduled=false
@@ -1022,15 +1128,23 @@ function update(){
  }
 }
 function requestUpdate(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
-const revealElements=all('#about .wrap>*,.heading,.position,.project,.region,footer .wrap')
+let visible
+function observeReveals(changed=false){
+ visible?.disconnect()
+ const revealElements=all('#about .wrap>*,.heading,.position,.project,.region,footer .wrap')
 if('IntersectionObserver' in window&&!still.matches){
- const visible=new IntersectionObserver(entries=>{
+ visible=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
    entry.target.classList.remove('wait');visible.unobserve(entry.target)
   }
  },{rootMargin:'0px 0px -5% 0px'})
- for(const node of revealElements){node.classList.add('reveal','wait');visible.observe(node)}
+ for(const node of revealElements){
+  if(changed&&node.getBoundingClientRect().top<innerHeight)continue
+  node.classList.add('reveal','wait');visible.observe(node)
+ }
 }
+}
+observeReveals()
 const resize=new ResizeObserver(()=>requestAnimationFrame(measure))
 for(const el of [...blocks,$('header'),$('footer')])resize.observe(el)
 addEventListener('resize',measure,{passive:true})
@@ -1039,4 +1153,30 @@ addEventListener('pageshow',measure)
 still.addEventListener('change',()=>{initSource();measure()})
 document.fonts.ready.then(measure)
 initSource();measure()
+// Keep the visitor in the same film scene and on the same mobile project.
+$('.language').addEventListener('click',event=>{
+ const button=event.target.closest('[data-lang]')
+ if(!button||button.getAttribute('aria-pressed')==='true')return
+ const value=button.dataset.lang
+ measure()
+ const scene=active
+ const fraction=clamp((scrollY-coords[scene])/Math.max(1,coords[scene+1]-coords[scene]))
+ const offset=$('#project-gallery')?.scrollLeft||0
+ galleryObserver?.disconnect()
+ selectLanguage(value)
+ render()
+ projectNavigation(offset)
+ observeReveals(true)
+ measure(true)
+ active=-1
+ window.scrollTo({top:coords[scene]+fraction*(coords[scene+1]-coords[scene]),behavior:'instant'})
+ update()
+ try{localStorage.setItem(langKey,value)}catch{}
+ try{
+  const url=new URL(location.href)
+  url.searchParams.set('lang',value)
+  history.replaceState(history.state,'',url)
+ }catch{}
+})
+
 </script></body></html>
